@@ -1,118 +1,160 @@
 <!DOCTYPE html>
 {% load static %}
-<html lang="en-IN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#11233f">
-    <meta name="description" content="{% block meta_description %}Request a professional driver for your own car in Kozhikode and nearby areas. Explore services, check availability, and request a booking.{% endblock %}">
-    {% if user.is_authenticated %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="{% block robots %}index, follow{% endblock %}">{% endif %}
-    <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="j9BV2w5qhnl_mNjOQWlk97MuyGdi9dtfQcg7MTvlQl8" />
     <title>{% block title %}Call Driver Agency{% endblock %} | Call Driver Agency</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    {% block extra_head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <nav class="navbar navbar-expand-lg sticky-top" aria-label="Main navigation">
+    <div id="page-loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Loading...</div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
             <a class="navbar-brand" href="{% url 'core:home' %}">
-                <span class="brand-mark"><i class="bi bi-steering-wheel" aria-hidden="true"></i></span>
-                <span>{% if site_settings and site_settings.site_name %}{{ site_settings.site_name }}{% else %}Call Driver Agency{% endif %}</span>
+                <i class="bi bi-car-front-fill me-2"></i>
+                {% if site_settings %}{{ site_settings.site_name }}{% else %}Call Driver Agency{% endif %}
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav me-auto ms-lg-4">
+                <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'core:about' %}">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'core:services' %}">Services</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'core:drivers' %}">Drivers</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'core:contact' %}">Contact</a></li>
                 </ul>
-                <ul class="navbar-nav align-items-lg-center gap-lg-1">
+                <ul class="navbar-nav">
                     {% if user.is_authenticated %}
                         {% if user.user_type == 'driver' %}
-                            <li class="nav-item"><a class="nav-link" href="{% url 'drivers:dashboard' %}">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{% url 'drivers:dashboard' %}"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
                         {% elif user.user_type == 'admin' %}
-                            <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:admin_dashboard' %}">Admin</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:admin_dashboard' %}"><i class="bi bi-speedometer2 me-1"></i>Admin</a></li>
                         {% endif %}
-                        <li class="nav-item"><a class="nav-link" href="{% url 'bookings:list' %}">{% if user.user_type == 'driver' %}My Trips{% else %}My Bookings{% endif %}</a></li>
-                        {% if user.user_type == 'customer' %}<li class="nav-item"><a class="btn btn-primary nav-cta" href="{% url 'bookings:create' %}">Request a driver</a></li>{% endif %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'bookings:list' %}"><i class="bi bi-journal me-1"></i>Bookings</a></li>
+                        {% if user.user_type == 'customer' %}
+                            <li class="nav-item"><a class="nav-link" href="{% url 'bookings:create' %}"><i class="bi bi-plus-circle me-1"></i>Book a Driver</a></li>
+                        {% endif %}
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ user.get_short_name|default:user.email }}</a>
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle me-1"></i>{{ user.get_short_name|default:user.email }}
+                            </a>
                             <ul class="dropdown-menu dropdown-menu-end shadow">
-                                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">Profile</a></li>
-                                <li><a class="dropdown-item" href="{% url 'accounts:change_password' %}">Change password</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="bi bi-person me-2"></i>Profile</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:change_password' %}"><i class="bi bi-key me-2"></i>Change Password</a></li>
+                                <li><a class="dropdown-item" href="{% url 'bookings:list' %}"><i class="bi bi-journal me-2"></i>{% if user.user_type == 'driver' %}My Trips{% else %}My Bookings{% endif %}</a></li>
                                 <li><hr class="dropdown-divider"></li>
-                                <li><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="dropdown-item">Log out</button></form></li>
+                                <li>
+                                    <form method="post" action="{% url 'accounts:logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right me-2"></i>Logout</button>
+                                    </form>
+                                </li>
                             </ul>
                         </li>
                     {% else %}
-                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Log in</a></li>
-                        <li class="nav-item"><a class="btn btn-primary nav-cta" href="{% url 'accounts:register_customer' %}">Request a driver</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><i class="bi bi-person-plus me-1"></i>Register</a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow">
+                                <li><a class="dropdown-item" href="{% url 'accounts:register_customer' %}"><i class="bi bi-person me-2"></i>As Customer</a></li>
+                                <li><a class="dropdown-item" href="{% url 'accounts:register_driver' %}"><i class="bi bi-car-front me-2"></i>As Driver</a></li>
+                            </ul>
+                        </li>
                     {% endif %}
-                    {% if site_settings.contact_phone %}<li class="nav-item ms-lg-2"><a class="nav-link nav-phone" href="tel:{{ site_settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}"><i class="bi bi-telephone me-1" aria-hidden="true"></i>{{ site_settings.contact_phone }}</a></li>{% endif %}
+                    {% if site_settings.contact_phone %}
+                        <li class="nav-item d-none d-lg-flex align-items-center ms-lg-2">
+                            <a class="btn btn-primary btn-sm px-3" href="tel:{{ site_settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">
+                                <i class="bi bi-telephone-fill me-1"></i>Call Now
+                            </a>
+                        </li>
+                    {% endif %}
                 </ul>
             </div>
         </div>
     </nav>
 
-    <main id="main-content">
-        {% if messages %}<div class="container mt-3">{% include 'includes/messages.html' %}</div>{% endif %}
+    <main>
+        {% if messages %}
+            <div class="container mt-3">
+                {% include 'includes/messages.html' %}
+            </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="site-footer">
-        <div class="container py-5">
+    <footer class="text-light pt-5 pb-4 mt-auto">
+        <div class="container">
             <div class="row g-4">
-                <div class="col-lg-5">
-                    <a class="footer-brand" href="{% url 'core:home' %}"><i class="bi bi-steering-wheel me-2" aria-hidden="true"></i>{% if site_settings and site_settings.site_name %}{{ site_settings.site_name }}{% else %}Call Driver Agency{% endif %}</a>
-                    <p class="footer-copy mt-3 mb-0">Professional drivers for your own car. Contact us to check availability in Kozhikode and nearby areas.</p>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-car-front-fill me-2"></i>Call Driver Agency</h5>
+                    <p class="text-secondary">Professional driver services at your fingertips. Safe, reliable, and always on time.</p>
                     {% if site_settings.facebook_url or site_settings.twitter_url or site_settings.instagram_url or site_settings.linkedin_url %}
-                        <div class="d-flex gap-2 mt-3" aria-label="Social media">
-                            {% if site_settings.facebook_url %}<a href="{{ site_settings.facebook_url }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>{% endif %}
-                            {% if site_settings.twitter_url %}<a href="{{ site_settings.twitter_url }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="bi bi-twitter-x"></i></a>{% endif %}
-                            {% if site_settings.instagram_url %}<a href="{{ site_settings.instagram_url }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>{% endif %}
-                            {% if site_settings.linkedin_url %}<a href="{{ site_settings.linkedin_url }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>{% endif %}
+                        <div class="d-flex gap-2 mt-3">
+                            {% if site_settings.facebook_url %}<a href="{{ site_settings.facebook_url }}" class="btn btn-outline-light btn-sm rounded-circle" target="_blank"><i class="bi bi-facebook"></i></a>{% endif %}
+                            {% if site_settings.twitter_url %}<a href="{{ site_settings.twitter_url }}" class="btn btn-outline-light btn-sm rounded-circle" target="_blank"><i class="bi bi-twitter-x"></i></a>{% endif %}
+                            {% if site_settings.instagram_url %}<a href="{{ site_settings.instagram_url }}" class="btn btn-outline-light btn-sm rounded-circle" target="_blank"><i class="bi bi-instagram"></i></a>{% endif %}
+                            {% if site_settings.linkedin_url %}<a href="{{ site_settings.linkedin_url }}" class="btn btn-outline-light btn-sm rounded-circle" target="_blank"><i class="bi bi-linkedin"></i></a>{% endif %}
                         </div>
                     {% endif %}
                 </div>
                 <div class="col-6 col-lg-2">
-                    <h6>Explore</h6>
-                    <ul class="footer-links">
-                        <li><a href="{% url 'core:about' %}">About</a></li><li><a href="{% url 'core:services' %}">Services</a></li><li><a href="{% url 'core:drivers' %}">Drivers</a></li><li><a href="{% url 'core:contact' %}">Contact</a></li>
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{% url 'core:home' %}" class="text-secondary text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="{% url 'core:about' %}" class="text-secondary text-decoration-none">About</a></li>
+                        <li class="mb-2"><a href="{% url 'core:services' %}" class="text-secondary text-decoration-none">Services</a></li>
+                        <li class="mb-2"><a href="{% url 'core:drivers' %}" class="text-secondary text-decoration-none">Drivers</a></li>
+                        <li class="mb-2"><a href="{% url 'core:contact' %}" class="text-secondary text-decoration-none">Contact</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-lg-2">
-                    <h6>Customer</h6>
-                    <ul class="footer-links">
-                        <li><a href="{% url 'accounts:login' %}">Log in</a></li><li><a href="{% url 'accounts:register_customer' %}">Create account</a></li><li><a href="{% url 'bookings:create' %}">Request a driver</a></li>
+                    <h6 class="fw-bold mb-3">For Users</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{% url 'accounts:login' %}" class="text-secondary text-decoration-none">Login</a></li>
+                        <li class="mb-2"><a href="{% url 'accounts:register_customer' %}" class="text-secondary text-decoration-none">Register</a></li>
+                        <li class="mb-2"><a href="{% url 'bookings:create' %}" class="text-secondary text-decoration-none">Book a Driver</a></li>
+                        <li class="mb-2"><a href="{% url 'bookings:list' %}" class="text-secondary text-decoration-none">My Bookings</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-3">
-                    <h6>Contact</h6>
-                    <ul class="footer-links contact-links">
-                        {% if site_settings.contact_email %}<li><a href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a></li>{% endif %}
-                        {% if site_settings.contact_phone %}<li><a href="tel:{{ site_settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_settings.contact_phone }}</a></li>{% endif %}
-                        {% if site_settings.address %}<li>{{ site_settings.address }}</li>{% endif %}
-                        {% if site_settings.working_hours %}<li>{{ site_settings.working_hours }}</li>{% endif %}
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3">Contact Info</h6>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2"><i class="bi bi-envelope me-2"></i>{{ site_settings.contact_email|default:'info@calldriver.com' }}</li>
+                        <li class="mb-2"><i class="bi bi-telephone me-2"></i>{{ site_settings.contact_phone|default:'+1 (555) 123-4567' }}</li>
+                        <li class="mb-2"><i class="bi bi-geo-alt me-2"></i>{{ site_settings.address|default:'123 Main Street, City' }}</li>
+                        <li><i class="bi bi-clock me-2"></i>{{ site_settings.working_hours|default:'24/7 Service' }}</li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom mt-4 pt-3">&copy; {% now 'Y' %} Call Driver Agency. All rights reserved.</div>
+            <hr class="border-secondary my-4">
+            <div class="text-center text-secondary">
+                <p class="mb-0">&copy; {% now 'Y' %} Call Driver Agency. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-    <script src="{% static 'js/script.js' %}" defer></script>
-    {% if site_settings.contact_phone %}<a class="whatsapp-float" href="https://wa.me/{{ site_settings.contact_phone|cut:' '|cut:'+'|cut:'('|cut:')'|cut:'-' }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>{% endif %}
-    {% block extra_scripts %}{% endblock %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+
+    {% if site_settings.contact_phone %}
+        <a class="whatsapp-float" href="https://wa.me/{{ site_settings.contact_phone|cut:' '|cut:'+'|cut:'('|cut:')'|cut:'-' }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    {% endif %}
 </body>
 </html>

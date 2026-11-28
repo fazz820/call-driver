@@ -14,23 +14,9 @@ if not SECRET_KEY:
     else:
         raise ValueError('DJANGO_SECRET_KEY environment variable is required in production.')
 
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.environ.get(
-        'DJANGO_ALLOWED_HOSTS',
-        '.vercel.app,localhost,127.0.0.1,driveroncall.online,www.driveroncall.online',
-    ).split(',')
-    if host.strip()
-]
+ALLOWED_HOSTS = ['.vercel.app', 'localhost', '127.0.0.1', 'driveroncall.online', 'www.driveroncall.online']
 
-CSRF_TRUSTED_ORIGINS = [
-    origin.strip()
-    for origin in os.environ.get(
-        'CSRF_TRUSTED_ORIGINS',
-        'https://*.vercel.app,https://driveroncall.online,https://www.driveroncall.online',
-    ).split(',')
-    if origin.strip()
-]
+CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app']
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -92,13 +78,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'call_driver_agency.wsgi.application'
 
-DATABASE_URL = os.environ.get('DATABASE_URL')
-if not DEBUG and not DATABASE_URL:
-    raise ValueError('DATABASE_URL environment variable is required in production.')
-
 DATABASES = {
     'default': dj_database_url.parse(
-        DATABASE_URL or f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        os.environ.get("DATABASE_URL", f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
         conn_max_age=600,
     )
 }
@@ -111,7 +93,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'Asia/Kolkata'
+TIME_ZONE = 'UTC'
 
 USE_I18N = True
 

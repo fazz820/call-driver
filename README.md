@@ -30,8 +30,6 @@ call_driver_agency/
 
 ## Local Development
 
-When running commands through `manage.py`, the project loads `.env.local` and then `.env.production.local` if those files exist. Values already set in the process environment take precedence. This lets local commands use the same Neon `DATABASE_URL` Vercel has without committing it. Keep these files private; they are ignored by Git.
-
 ```bash
 # 1. Create and activate a virtual environment
 python -m venv venv
@@ -59,39 +57,24 @@ python manage.py createsuperuser
 1. Push this repository to GitHub.
 2. In Vercel, import the repository. Vercel auto-detects Django via `manage.py` and uses `call_driver_agency/wsgi.py` as the entrypoint.
 3. Vercel automatically runs `collectstatic` during the build (because `STATIC_ROOT` is configured) and serves `/static/` from its CDN.
-4. In **Vercel → Project → Settings → Environment Variables**, add these variables for the **Production** environment:
+4. Configure the following environment variables in Vercel:
 
 | Variable               | Value                                                              |
 | ---------------------- | ------------------------------------------------------------------ |
 | `DJANGO_SECRET_KEY`    | A long random string (e.g. from `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`) |
 | `DJANGO_DEBUG`         | `False`                                                            |
-| `DJANGO_ALLOWED_HOSTS` | Hostnames only, comma-separated, e.g. `your-app.vercel.app,driveroncall.online,www.driveroncall.online` |
-| `CSRF_TRUSTED_ORIGINS` | Full HTTPS origins, comma-separated, e.g. `https://your-app.vercel.app,https://driveroncall.online,https://www.driveroncall.online` |
-| `DATABASE_URL`         | The PostgreSQL connection string copied from your Neon project’s **Connect** page. Use the pooled connection string for Vercel. |
+| `DJANGO_ALLOWED_HOSTS` | `your-app.vercel.app` (comma-separated for multiple domains)       |
+| `CSRF_TRUSTED_ORIGINS` | `https://your-app.vercel.app`                                      |
+| `DATABASE_URL`         | A PostgreSQL connection string, e.g. `postgres://user:pass@host/db` from Neon, Supabase, or similar |
 
 > Note: SQLite will not persist on Vercel's serverless infrastructure. Use the `DATABASE_URL` Postgres option in production.
 
-Production settings require both `DJANGO_SECRET_KEY` and `DATABASE_URL`; production will fail to start rather than silently fall back to local SQLite.
-
-> **Credential safety:** Database URLs contain passwords. Do not put one in source code or commit it to Git. A database password was shared in chat; rotate it in Neon, then add the new connection string to Vercel.
-
-5. Apply migrations to the Neon database once. From PowerShell in the project folder, use a hidden prompt so the connection string is not echoed or saved in command history:
+5. After the first deploy, open the Vercel project, go to **Settings > Environment Variables** to add them, then deploy again.
+6. Run migrations against your Postgres database once:
 
 ```bash
-$secureUrl = Read-Host "Paste the Neon DATABASE_URL" -AsSecureString
-$pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureUrl)
-try {
-    $env:DATABASE_URL = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
-    python manage.py migrate
-} finally {
-    Remove-Item Env:\DATABASE_URL -ErrorAction SilentlyContinue
-    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer)
-}
+python manage.py migrate
 ```
-
-Run this after the virtual environment is activated. Confirm the command finishes successfully before relying on the production deployment.
-
-6. After migrations finish successfully, redeploy the Vercel project. Repeat the migration step only when deploying code that adds new migrations.
 
 ### Important: file uploads
 

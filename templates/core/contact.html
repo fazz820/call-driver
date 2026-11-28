@@ -1,7 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Contact Call Driver Agency in Kozhikode{% endblock %}
-{% block meta_description %}Contact Call Driver Agency to ask about driver service availability in Kozhikode and nearby areas, confirm listed INR pricing, or send a trip enquiry.{% endblock %}
+{% block title %}Contact Us{% endblock %}
 {% block body_class %}site-public{% endblock %}
 {% block content %}
 
@@ -23,7 +22,7 @@
     <div class="container">
         <div class="text-center call-banner p-4 shadow-sm">
             <h4 class="fw-bold mb-2"><i class="bi bi-telephone-fill text-primary me-2"></i>Need a Driver? Call Us: <a href="tel:{{ settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-'|default:'+917909251054' }}" class="text-decoration-none">{{ settings.contact_phone|default:'+91 79092 51054' }}</a></h4>
-            <p class="text-muted mb-3 small">Contact us to check current driver and service availability.</p>
+            <p class="text-muted mb-3 small">Available 24/7 for your travel needs</p>
             <div class="d-flex justify-content-center gap-2 flex-wrap">
                 <a href="tel:{{ settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-'|default:'+917909251054' }}" class="btn btn-primary px-4">
                     <i class="bi bi-telephone-fill me-2"></i>Call Now
@@ -50,28 +49,28 @@
                             <div class="ci"><i class="bi bi-envelope"></i></div>
                             <div>
                                 <h6 class="fw-bold mb-1">Email</h6>
-                                {% if settings.contact_email %}<p class="mb-0 text-muted"><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></p>{% endif %}
+                                <p class="mb-0 text-muted">{{ settings.contact_email|default:'info@calldriver.com' }}</p>
                             </div>
                         </div>
                         <div class="contact-chip">
                             <div class="ci"><i class="bi bi-telephone"></i></div>
                             <div>
                                 <h6 class="fw-bold mb-1">Phone</h6>
-                                <p class="mb-0 text-muted">{{ settings.contact_phone|default:'+91 79092 51054' }}</p>
+                                <p class="mb-0 text-muted">{{ settings.contact_phone|default:'+1 (555) 123-4567' }}</p>
                             </div>
                         </div>
                         <div class="contact-chip">
                             <div class="ci"><i class="bi bi-geo-alt"></i></div>
                             <div>
                                 <h6 class="fw-bold mb-1">Address</h6>
-                                {% if settings.address %}<p class="mb-0 text-muted">{{ settings.address }}</p>{% endif %}
+                                <p class="mb-0 text-muted">{{ settings.address|default:'123 Main Street, City' }}</p>
                             </div>
                         </div>
                         <div class="contact-chip">
                             <div class="ci"><i class="bi bi-clock"></i></div>
                             <div>
                                 <h6 class="fw-bold mb-1">Working Hours</h6>
-                                {% if settings.working_hours %}<p class="mb-0 text-muted">{{ settings.working_hours }}</p>{% endif %}
+                                <p class="mb-0 text-muted">{{ settings.working_hours|default:'Mon - Sun: 24/7' }}</p>
                             </div>
                         </div>
                     </div>
@@ -105,19 +104,19 @@
                             {% csrf_token %}
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label for="{{ form.name.id_for_label }}" class="form-label">Your Name</label>
+                                    <label class="form-label">Your Name</label>
                                     {{ form.name }}
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="{{ form.email.id_for_label }}" class="form-label">Your Email</label>
+                                    <label class="form-label">Your Email</label>
                                     {{ form.email }}
                                 </div>
                                 <div class="col-12">
-                                    <label for="{{ form.subject.id_for_label }}" class="form-label">Subject</label>
+                                    <label class="form-label">Subject</label>
                                     {{ form.subject }}
                                 </div>
                                 <div class="col-12">
-                                    <label for="{{ form.message.id_for_label }}" class="form-label">Message</label>
+                                    <label class="form-label">Message</label>
                                     {{ form.message }}
                                 </div>
                                 <div class="col-12">

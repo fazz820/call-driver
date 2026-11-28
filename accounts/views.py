@@ -19,15 +19,13 @@ from .models import CustomerProfile
 
 
 def register_customer(request):
-    if request.user.is_authenticated:
-        return redirect('dashboard:home')
     if request.method == 'POST':
         form = CustomerRegistrationForm(request.POST)
         if form.is_valid():
             user = form.save()
             login(request, user)
-            messages.success(request, 'Account created. You can book a driver now.')
-            return redirect('bookings:create')
+            messages.success(request, 'Account created successfully. Welcome!')
+            return redirect('dashboard:home')
     else:
         form = CustomerRegistrationForm()
     return render(request, 'accounts/register_customer.html', {'form': form})
@@ -49,19 +47,9 @@ def register_driver(request):
 class CustomLoginView(LoginView):
     form_class = LoginForm
     template_name = 'accounts/login.html'
-    redirect_authenticated_user = True
-
-    def get_success_url(self):
-        redirect_to = self.get_redirect_url()
-        if redirect_to:
-            return redirect_to
-        user = self.request.user
-        if user.is_authenticated and user.user_type == 'driver':
-            return reverse_lazy('drivers:dashboard')
-        return reverse_lazy('dashboard:home')
 
     def form_valid(self, form):
-        messages.success(self.request, 'You are logged in.')
+        messages.success(self.request, f'Welcome back, {form.get_user().email}!')
         return super().form_valid(form)
 
 

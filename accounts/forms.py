@@ -18,51 +18,28 @@ def add_form_control(attrs=None):
 
 
 class CustomerRegistrationForm(UserCreationForm):
-    email = forms.EmailField(
-        required=True,
-        widget=forms.EmailInput(attrs={'autocomplete': 'email', 'autofocus': True}),
-        label='Email address',
-    )
-    first_name = forms.CharField(
-        max_length=150,
-        required=False,
-        widget=forms.TextInput(attrs={'autocomplete': 'given-name'}),
-        label='First name (optional)',
-    )
+    phone = forms.CharField(max_length=20, required=False)
+    address = forms.CharField(widget=forms.Textarea, required=False)
 
     class Meta:
         model = CustomUser
-        fields = ('email', 'first_name', 'password1', 'password2')
+        fields = ('email', 'username', 'first_name', 'last_name', 'phone', 'address', 'password1', 'password2')
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['password1'].widget.attrs.setdefault('autocomplete', 'new-password')
-        self.fields['password2'].widget.attrs.setdefault('autocomplete', 'new-password')
-        self.fields['password1'].help_text = 'Use at least 8 characters.'
-        self.fields['password2'].label = 'Confirm password'
         for field in self.fields.values():
             field.widget.attrs = add_form_control(field.widget.attrs)
-
-    def _generate_username(self, email):
-        base = (email.split('@')[0] or 'customer').strip().lower()
-        base = ''.join(ch for ch in base if ch.isalnum() or ch in '._-')[:24] or 'customer'
-        username = base
-        suffix = 1
-        while CustomUser.objects.filter(username=username).exists():
-            tail = str(suffix)
-            username = f"{base[:30 - len(tail)]}{tail}"
-            suffix += 1
-        return username
 
     def save(self, commit=True):
         user = super().save(commit=False)
         user.user_type = 'customer'
-        user.email = self.cleaned_data['email'].strip().lower()
-        if not user.username:
-            user.username = self._generate_username(user.email)
         if commit:
             user.save()
-            CustomerProfile.objects.get_or_create(user=user)
+            CustomerProfile.objects.create(
+                user=user,
+                phone=self.cleaned_data.get('phone', ''),
+                address=self.cleaned_data.get('address', ''),
+            )
         return user
 
 
@@ -102,13 +79,12 @@ class DriverRegistrationForm(UserCreationForm):
 
 class LoginForm(AuthenticationForm):
     username = forms.EmailField(
-        label='Email address',
-        widget=forms.EmailInput(attrs={'autofocus': True, 'autocomplete': 'email'}),
+        label='Email',
+        widget=forms.EmailInput(attrs={'autofocus': True}),
     )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['password'].widget.attrs.setdefault('autocomplete', 'current-password')
         for field in self.fields.values():
             field.widget.attrs = add_form_control(field.widget.attrs)
 

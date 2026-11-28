@@ -1,11 +1,144 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}About Call Driver Agency in Kozhikode{% endblock %}
-{% block meta_description %}Learn about Call Driver Agency, a driver-on-call service for your own car in Kozhikode. Contact the team to check trip and nearby-area availability.{% endblock %}
+{% block title %}About Us{% endblock %}
 {% block body_class %}site-public{% endblock %}
 {% block content %}
-<section class="page-hero about-hero" style="background-image: url('{% static 'images/fleet-sedan.jpg' %}');"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li><li class="breadcrumb-item active" aria-current="page">About</li></ol></nav><p class="eyebrow">About us</p><h1>Call Driver Agency</h1><p class="lead mb-0">A driver for your own car, with service availability confirmed for your trip.</p></div></section>
-<section class="section-space"><div class="container"><div class="row g-5 align-items-center"><div class="col-lg-6"><p class="eyebrow">Who we are</p><h2>Driver service for your own vehicle</h2><p class="lead">Call Driver Agency helps customers request professional drivers for personal travel.</p><div class="text-muted">{% if settings.about_text %}{{ settings.about_text|linebreaks }}{% else %}<p>Choose a listed service, share your pickup location, destination, and preferred time, and contact our team to confirm driver availability. Prices are fixed for each service. We serve enquiries for Kozhikode and nearby areas; coverage depends on the trip.</p>{% endif %}</div><a href="{% url 'core:services' %}" class="btn btn-primary mt-2">Explore services</a></div><div class="col-lg-6"><img src="{% static 'images/about-chauffeur.jpg' %}" alt="A professional driver beside a vehicle" class="img-fluid rounded-4 shadow" width="900" height="650" loading="lazy" decoding="async"></div></div></div></section>
-<section class="section-space bg-soft"><div class="container"><div class="section-heading"><p class="eyebrow">How it works</p><h2>A clear booking request</h2><p>Contact the team for confirmation before making trip plans.</p></div><div class="row g-4"><div class="col-md-4"><div class="process-card"><span class="process-number">01</span><i class="bi bi-card-checklist" aria-hidden="true"></i><h3>Choose a service</h3><p>Review available services and listed fares in INR.</p></div></div><div class="col-md-4"><div class="process-card"><span class="process-number">02</span><i class="bi bi-geo-alt" aria-hidden="true"></i><h3>Share your trip</h3><p>Provide pickup, destination, and the requested time in IST.</p></div></div><div class="col-md-4"><div class="process-card"><span class="process-number">03</span><i class="bi bi-chat-square-text" aria-hidden="true"></i><h3>Confirm details</h3><p>Check fixed service pricing and driver availability with the team.</p></div></div></div></div></section>
-<section class="closing-cta"><div class="container text-center"><p class="eyebrow">Kozhikode, Kerala</p><h2>Have a trip in mind?</h2><p>Ask us about pickup and destination coverage before booking.</p><a class="btn btn-light" href="{% url 'core:contact' %}">Contact us</a></div></section>
+
+<div class="about-page">
+
+<section class="page-hero about-hero" style="background-image: url('{% static 'images/fleet-sedan.jpg' %}');">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}" class="text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">About</li>
+            </ol>
+        </nav>
+        <span class="eyebrow">Who We Are</span>
+        <h1 class="display-5 fw-bold mb-2">About Call Driver Agency</h1>
+        <p class="lead mb-0">Safe, reliable and professional driver services at your fingertips.</p>
+    </div>
+</section>
+
+<section class="py-5 about-band about-band-light">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <h2 class="section-title mb-2">Your Reliable Travel Partner</h2>
+                <div class="divider-gold left mb-3"></div>
+                <p class="lead text-muted mb-4">
+                    We are a premier driver services company dedicated to providing safe, reliable, and professional transportation solutions.
+                </p>
+                <p class="text-muted">
+                    {{ settings.about_text|default:'Founded with a vision to transform the way people travel, Call Driver Agency connects you with professional drivers who drive your own vehicle. From airport transfers to hourly driver hire and outstation trips, you get where you need to go, when you need to get there.' }}
+                </p>
+                <div class="row g-3 mt-4">
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-primary fs-4 me-2"></i>
+                            <span class="fw-semibold">Professional Drivers</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-primary fs-4 me-2"></i>
+                            <span class="fw-semibold">24/7 Support</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-primary fs-4 me-2"></i>
+                            <span class="fw-semibold">Competitive Pricing</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-primary fs-4 me-2"></i>
+                            <span class="fw-semibold">GPS Tracking</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-primary fs-4 me-2"></i>
+                            <span class="fw-semibold">Safe &amp; Secure</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-check-circle-fill text-primary fs-4 me-2"></i>
+                            <span class="fw-semibold">Easy Booking</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="about-media">
+                    <img src="{% static 'images/about-chauffeur.jpg' %}" alt="Professional chauffeur standing beside a luxury car" loading="lazy" decoding="async">
+                    <div class="about-badge"><strong>24/7</strong><span>Service</span></div>
+                </div>
+                <div class="row g-3 mt-5 text-center">
+                    <div class="col-4">
+                        <div class="feature-tile py-3">
+                            <h4 class="fw-bold text-primary mb-0">10k+</h4>
+                            <small class="text-muted">Trips</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="feature-tile py-3">
+                            <h4 class="fw-bold text-primary mb-0">200+</h4>
+                            <small class="text-muted">Drivers</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="feature-tile py-3">
+                            <h4 class="fw-bold text-primary mb-0">4.8</h4>
+                            <small class="text-muted">Rating</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 about-band about-band-grey">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="eyebrow">Our Promise</span>
+            <h2 class="section-title mb-2">Why Choose Us?</h2>
+            <div class="divider-gold"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-tile text-center">
+                    <div class="feature-icon mx-auto"><i class="bi bi-shield-check"></i></div>
+                    <h5 class="fw-bold mt-2">Safety First</h5>
+                    <p class="text-muted small mb-0">Every driver is professionally vetted and committed to getting you there safely.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-tile text-center">
+                    <div class="feature-icon mx-auto"><i class="bi bi-clock"></i></div>
+                    <h5 class="fw-bold mt-2">Always on Time</h5>
+                    <p class="text-muted small mb-0">Punctuality is our promise. We value your time.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-tile text-center">
+                    <div class="feature-icon mx-auto"><i class="bi bi-cash-coin"></i></div>
+                    <h5 class="fw-bold mt-2">Fair Pricing</h5>
+                    <p class="text-muted small mb-0">Transparent pricing with no hidden fees.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-tile text-center">
+                    <div class="feature-icon mx-auto"><i class="bi bi-headset"></i></div>
+                    <h5 class="fw-bold mt-2">24/7 Support</h5>
+                    <p class="text-muted small mb-0">Our team is available around the clock to help you.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
 {% endblock %}

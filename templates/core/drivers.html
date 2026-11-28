@@ -1,7 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Our Drivers in Kozhikode{% endblock %}
-{% block meta_description %}View driver profiles listed by Call Driver Agency for Kozhikode. Availability changes, so contact the team to confirm a driver for your trip.{% endblock %}
+{% block title %}Our Drivers{% endblock %}
 {% block body_class %}site-public{% endblock %}
 {% block content %}
 
@@ -27,13 +26,13 @@
                     <div class="card h-100 border-0 shadow-sm driver-card">
                         <div class="card-body text-center p-4">
                             {% if driver.profile_image %}
-                                <img src="{{ driver.profile_image.url }}" alt="Professional driver profile" class="rounded-circle img-thumbnail mb-3" width="100" height="100" style="object-fit: cover;" loading="lazy" decoding="async">
+                                <img src="{{ driver.profile_image.url }}" alt="{{ driver.user.get_full_name }}" class="rounded-circle img-thumbnail mb-3" width="100" height="100" style="object-fit: cover;" loading="lazy" decoding="async">
                             {% else %}
                                 <div class="rounded-circle text-white d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 100px; height: 100px; background: var(--gradient-gold); color:#0B132B;">
-                                    <span class="display-5 fw-bold text-dark">{% if driver.user.get_full_name %}{{ driver.user.get_full_name|make_list|first|upper }}{% else %}D{% endif %}</span>
+                                    <span class="display-5 fw-bold text-dark">{{ driver.user.get_full_name|default:driver.user.email|make_list|first|upper }}</span>
                                 </div>
                             {% endif %}
-                            <h5 class="fw-bold mb-1">{{ driver.user.get_full_name|default:'Professional Driver' }}</h5>
+                            <h5 class="fw-bold mb-1">{{ driver.user.get_full_name|default:driver.user.email }}</h5>
                             <div class="mb-2">
                                 {% for i in "12345"|make_list %}
                                     {% if forloop.counter <= driver.rating %}
