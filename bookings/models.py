@@ -6,6 +6,8 @@ from django.db import models
 from django.urls import reverse
 from django.utils import timezone
 
+from services.pricing import calculate_booking_prices
+
 
 class BookingStatus(models.TextChoices):
     PENDING = 'pending', 'Pending'
@@ -103,10 +105,11 @@ class Booking(models.Model):
 
     def save(self, *args, **kwargs):
         if self.pk is None and not self.total_price:
-            self.base_price = self.service.base_price
-            if self.distance_km and self.service.price_per_km:
-                self.distance_price = self.distance_km * self.service.price_per_km
-            self.total_price = self.base_price + self.distance_price
+            (
+                self.base_price,
+                self.distance_price,
+                self.total_price,
+            ) = calculate_booking_prices(self.service)
         super().save(*args, **kwargs)
 
     @property

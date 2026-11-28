@@ -2,10 +2,16 @@
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
+from pathlib import Path
+
+from dotenv import load_dotenv
 
 
 def main():
     """Run administrative tasks."""
+    project_dir = Path(__file__).resolve().parent
+    load_dotenv(project_dir / '.env.local')
+    load_dotenv(project_dir / '.env.production.local')
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'call_driver_agency.settings')
     try:
         from django.core.management import execute_from_command_line
