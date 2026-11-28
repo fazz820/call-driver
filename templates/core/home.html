@@ -1,257 +1,76 @@
 {% extends 'base.html' %}
-{% load static %}
-{% block title %}Home{% endblock %}
+{% load static money %}
+{% block title %}Call Driver Service in Kozhikode{% endblock %}
+{% block meta_description %}Need a driver for your own car in Kozhikode? Explore fixed-price driver services, request a booking online, and contact the team to confirm nearby-area availability.{% endblock %}
 {% block body_class %}site-public{% endblock %}
 {% block content %}
-
-<section class="hero-section text-white">
-    <video autoplay muted loop playsinline class="hero-video" poster="{% static 'images/hero-luxury-car.jpg' %}">
-        <source src="{% static 'videos/driver-bg.mp4' %}" type="video/mp4">
-    </video>
-    <div class="hero-overlay"></div>
-
+<section class="home-hero">
     <div class="container">
         <div class="row align-items-center g-5">
-            <div class="col-lg-6 hero-content">
-                <span class="hero-kicker animate-fade-up"><i class="bi bi-shield-check"></i> Premium Driver On Call Service</span>
-                <h1 class="display-3 fw-bold mb-3 animate-fade-up">Your Journey, Our Professional Driver.</h1>
-                <p class="lead fs-5 mb-4 animate-fade-up animation-delay-1">
-                    Hire a professional driver to drive your own car — for airport runs, night outs, events or everyday travel. Safe, reliable and always on time.
-                </p>
-                <div class="hero-actions animate-fade-up animation-delay-2">
-                    {% if site_settings.contact_phone %}
-                        <a href="tel:{{ site_settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}" class="btn btn-primary btn-lg px-4 py-3 fw-semibold">
-                            <i class="bi bi-telephone-fill me-2"></i>Call Now
-                        </a>
-                        <a href="https://wa.me/{{ site_settings.contact_phone|cut:' '|cut:'+'|cut:'('|cut:')'|cut:'-' }}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg px-4 py-3 fw-semibold">
-                            <i class="bi bi-whatsapp me-2"></i>WhatsApp
-                        </a>
-                    {% endif %}
-                    <a href="{% url 'bookings:create' %}" class="btn btn-outline-light btn-lg px-4 py-3 fw-semibold">
-                        <i class="bi bi-car-front me-2"></i>Book a Driver
-                    </a>
-                    <a href="{% url 'core:services' %}" class="btn btn-outline-light btn-lg px-4 py-3 fw-semibold">
-                        <i class="bi bi-grid me-2"></i>Our Services
-                    </a>
+            <div class="col-lg-7">
+                <p class="hero-eyebrow"><span></span> Driver-on-call service · Kozhikode, Kerala</p>
+                <h1>A professional driver<br><em>for your own car.</em></h1>
+                <p class="hero-intro">Need a driver for a trip, an event, or a day when you would rather not drive? Choose a fixed-price service and send a booking request. We’ll confirm availability with you.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{% url 'bookings:create' %}" class="btn btn-primary btn-lg"><i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>Request a driver</a>
+                    <a href="{% url 'core:services' %}" class="btn btn-outline-light btn-lg">Explore services <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
                 </div>
-                <div class="hero-trust animate-fade-up animation-delay-3">
-                    <span><i class="bi bi-patch-check-fill"></i>Professional Drivers</span>
-                    <span><i class="bi bi-clock-fill"></i>24/7 Availability</span>
-                    <span><i class="bi bi-geo-alt-fill"></i>GPS Tracking</span>
-                </div>
+                {% if site_settings.contact_phone %}<p class="hero-contact mt-4 mb-0">Prefer to talk? <a href="tel:{{ site_settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">Call {{ site_settings.contact_phone }}</a></p>{% endif %}
             </div>
-            <div class="col-lg-6 animate-fade-up animation-delay-2">
-                <div class="hero-media-card ms-lg-auto" style="max-width: 520px;">
-                    <img src="{% static 'images/hero-luxury-car.jpg' %}" alt="Professional chauffeur ready to drive your car" width="1600" height="1067" loading="eager" decoding="async">
-                    <div class="hero-media-tag"><i class="bi bi-person-badge-fill"></i> Professional Chauffeurs</div>
+            <div class="col-lg-5">
+                <div class="hero-image-frame">
+                    <img src="{% static 'images/hero-luxury-car.jpg' %}" alt="Car prepared for a professional driver service" width="1600" height="1067" fetchpriority="high" decoding="async">
+                    <div class="hero-image-note"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Kozhikode &amp; nearby-area enquiries</div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="py-5 bg-white" data-aos="fade-up">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-md-3 col-6">
-                <div class="text-center py-3 stat-item">
-                    <i class="bi bi-car-front display-4 text-primary"></i>
-                    <h5 class="stat-number mt-2">500+</h5>
-                    <p class="stat-label mb-0">Vehicles</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6">
-                <div class="text-center py-3 stat-item">
-                    <i class="bi bi-people display-4 text-primary"></i>
-                    <h5 class="stat-number mt-2">200+</h5>
-                    <p class="stat-label mb-0">Drivers</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6">
-                <div class="text-center py-3 stat-item">
-                    <i class="bi bi-journal-check display-4 text-primary"></i>
-                    <h5 class="stat-number mt-2">10k+</h5>
-                    <p class="stat-label mb-0">Trips Done</p>
-                </div>
-            </div>
-            <div class="col-md-3 col-6">
-                <div class="text-center py-3 stat-item">
-                    <i class="bi bi-star display-4 text-primary"></i>
-                    <h5 class="stat-number mt-2">4.8</h5>
-                    <p class="stat-label mb-0">Rating</p>
-                </div>
-            </div>
-        </div>
-    </div>
+<section class="trust-strip" aria-label="Service highlights">
+    <div class="container"><div class="row g-3">
+        <div class="col-6 col-lg-3"><div class="trust-item"><i class="bi bi-car-front" aria-hidden="true"></i><span>Driver for your own car</span></div></div>
+        <div class="col-6 col-lg-3"><div class="trust-item"><i class="bi bi-card-checklist" aria-hidden="true"></i><span>Choose from listed services</span></div></div>
+        <div class="col-6 col-lg-3"><div class="trust-item"><i class="bi bi-currency-rupee" aria-hidden="true"></i><span>Fixed service prices</span></div></div>
+        <div class="col-6 col-lg-3"><div class="trust-item"><i class="bi bi-chat-dots" aria-hidden="true"></i><span>Contact us to check coverage</span></div></div>
+    </div></div>
 </section>
 
-<section class="py-5 bg-light" data-aos="fade-up">
+<section class="section-space">
     <div class="container">
-        <div class="text-center mb-5">
-            <span class="eyebrow">What We Offer</span>
-            <h2 class="section-title mb-2">Our Services</h2>
-            <p class="text-muted fs-5 mb-2">Choose from a wide range of professional driver services</p>
-            <div class="divider-gold"></div>
-        </div>
+        <div class="section-heading"><p class="eyebrow">Services</p><h2>Choose the help you need</h2><p>Explore available driver services and their fixed prices.</p></div>
         <div class="row g-4">
             {% for service in services %}
-                <div class="col-md-4 col-lg-4">
-                    <div class="card h-100 border-0 shadow-sm service-card">
-                        {% if service.image %}
-                            <a href="{% url 'services:detail' service.slug %}">
-                                <img src="{{ service.image.url }}" alt="{{ service.name }}" class="card-img-top" style="height:190px;object-fit:cover;" loading="lazy" decoding="async">
-                            </a>
-                        {% endif %}
-                        <div class="card-body text-center p-4">
-                            <div class="service-icon mb-3">
-                                <i class="bi bi-{{ service.category.icon|default:'car-front' }} fs-1 text-primary"></i>
-                            </div>
-                            <h5 class="fw-bold">{{ service.name }}</h5>
-                            <p class="text-muted small">{{ service.description|truncatewords:15 }}</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="fw-bold text-primary fs-5">${{ service.base_price }}</span>
-                                <span class="badge bg-light text-dark">{{ service.duration_minutes }} min</span>
-                            </div>
-                            <a href="{% url 'services:detail' service.slug %}" class="btn btn-sm btn-outline-primary mt-3">Learn More</a>
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-tile h-100">
+                        {% if service.image %}<a href="{% url 'services:detail' service.slug %}" class="service-tile-image"><img src="{{ service.image.url }}" alt="{{ service.name }}" width="720" height="420" loading="lazy" decoding="async"></a>{% else %}<div class="service-tile-icon"><i class="bi bi-{{ service.category.icon|default:'car-front' }}" aria-hidden="true"></i></div>{% endif %}
+                        <div class="service-tile-content"><p class="eyebrow">{{ service.category.name }}</p><h3><a href="{% url 'services:detail' service.slug %}">{{ service.name }}</a></h3><p class="service-description">{{ service.description|truncatewords:22 }}</p>
+                            <div class="price-row"><div><small>Fixed price</small><strong>{{ service.current_price|inr }}</strong></div></div>
+                            <a class="text-link" href="{% url 'services:detail' service.slug %}">Service details <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
                         </div>
-                    </div>
+                    </article>
                 </div>
-            {% empty %}
-                <div class="col-12 text-center py-5">
-                    <p class="text-muted">Services coming soon.</p>
-                </div>
-            {% endfor %}
+            {% empty %}<div class="col-12"><div class="empty-state"><i class="bi bi-car-front" aria-hidden="true"></i><p>Services are being updated. Please contact us for current availability.</p></div></div>{% endfor %}
         </div>
-        {% if services %}
-            <div class="text-center mt-4">
-                <a href="{% url 'core:services' %}" class="btn btn-outline-primary btn-lg px-4">
-                    View All Services <i class="bi bi-arrow-right ms-2"></i>
-                </a>
-            </div>
-        {% endif %}
+        {% if services %}<div class="text-center mt-4"><a href="{% url 'core:services' %}" class="btn btn-outline-primary">View all services</a></div>{% endif %}
     </div>
 </section>
 
-<section class="py-5 bg-white" data-aos="fade-up">
-    <div class="container">
-        <div class="text-center mb-5">
-            <span class="eyebrow">Simple Process</span>
-            <h2 class="section-title mb-2">How It Works</h2>
-            <p class="text-muted fs-5 mb-2">Get a ride in three simple steps</p>
-            <div class="divider-gold"></div>
-        </div>
+<section class="how-section section-space">
+    <div class="container"><div class="section-heading"><p class="eyebrow">Simple process</p><h2>From request to confirmation</h2><p>Send the trip details once; the team can follow up about availability.</p></div>
         <div class="row g-4">
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
-                <div class="text-center step-card">
-                    <div class="step-number mx-auto mb-3">1</div>
-                    <i class="bi bi-journal-plus display-5 text-primary"></i>
-                    <h5 class="fw-bold mt-3">Book a Ride</h5>
-                    <p class="text-muted">Tell us where and when. Choose your preferred service and vehicle type.</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="text-center step-card">
-                    <div class="step-number mx-auto mb-3">2</div>
-                    <i class="bi bi-person-check display-5 text-primary"></i>
-                    <h5 class="fw-bold mt-3">Get Matched</h5>
-                    <p class="text-muted">We assign a professional driver near you. Track your ride in real-time.</p>
-                </div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="text-center step-card">
-                    <div class="step-number mx-auto mb-3">3</div>
-                    <i class="bi bi-emoji-smile display-5 text-primary"></i>
-                    <h5 class="fw-bold mt-3">Enjoy the Ride</h5>
-                    <p class="text-muted">Sit back, relax, and arrive at your destination safely and on time.</p>
-                </div>
-            </div>
+            <div class="col-md-4"><div class="process-card"><span class="process-number">01</span><i class="bi bi-ui-checks-grid" aria-hidden="true"></i><h3>Choose a service</h3><p>Select the service that best matches your trip.</p></div></div>
+            <div class="col-md-4"><div class="process-card"><span class="process-number">02</span><i class="bi bi-geo-alt" aria-hidden="true"></i><h3>Share your route</h3><p>Enter pickup, destination, and preferred pickup time in IST.</p></div></div>
+            <div class="col-md-4"><div class="process-card"><span class="process-number">03</span><i class="bi bi-chat-square-text" aria-hidden="true"></i><h3>Confirm the details</h3><p>Wait for the team to confirm driver availability for your trip.</p></div></div>
         </div>
     </div>
 </section>
 
-<section class="py-5 dark-section royal">
-    <div class="container">
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-6">
-                <div class="about-media">
-                    <img src="{% static 'images/about-chauffeur.jpg' %}" alt="Professional chauffeur standing beside a luxury car" loading="lazy" decoding="async">
-                    <div class="about-badge"><strong>24/7</strong><span>Service</span></div>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <span class="eyebrow">Why Choose Us</span>
-                <h2 class="fw-bold mb-3">A higher standard of professional driving</h2>
-                <p class="mb-4">{{ settings.about_text|default:'We connect you with professional drivers who drive your own vehicle — from airport transfers and night outs to events and everyday travel — ensuring you get where you need to go, when you need to get there.' }}</p>
-                <div class="row g-3">
-                    <div class="col-sm-6"><span class="text-white"><i class="bi bi-patch-check-fill text-gold me-2"></i>Professional Drivers</span></div>
-                    <div class="col-sm-6"><span class="text-white"><i class="bi bi-patch-check-fill text-gold me-2"></i>24/7 Support</span></div>
-                    <div class="col-sm-6"><span class="text-white"><i class="bi bi-patch-check-fill text-gold me-2"></i>Competitive Pricing</span></div>
-                    <div class="col-sm-6"><span class="text-white"><i class="bi bi-patch-check-fill text-gold me-2"></i>GPS Tracking</span></div>
-                    <div class="col-sm-6"><span class="text-white"><i class="bi bi-patch-check-fill text-gold me-2"></i>Safe &amp; Secure</span></div>
-                    <div class="col-sm-6"><span class="text-white"><i class="bi bi-patch-check-fill text-gold me-2"></i>Easy Booking</span></div>
-                </div>
-                <a href="{% url 'core:about' %}" class="btn btn-outline-light btn-lg px-4 mt-4">Learn More About Us <i class="bi bi-arrow-right ms-2"></i></a>
-            </div>
-        </div>
-    </div>
+<section class="local-section section-space">
+    <div class="container"><div class="row align-items-center g-4"><div class="col-lg-8"><p class="eyebrow">Local enquiries</p><h2>Looking for a driver in Kozhikode?</h2><p class="mb-0">Contact Call Driver Agency to check service availability for your pickup and destination in Kozhikode district or nearby areas. Coverage may depend on the trip and driver availability.</p></div><div class="col-lg-4 text-lg-end"><a href="{% url 'core:contact' %}" class="btn btn-primary btn-lg">Ask about your area</a></div></div></div>
 </section>
 
-{% if testimonials %}
-<section class="py-5 bg-light">
-    <div class="container">
-        <div class="text-center mb-5">
-            <span class="eyebrow">Testimonials</span>
-            <h2 class="section-title mb-2">What Our Clients Say</h2>
-            <p class="text-muted fs-5 mb-2">Trusted by thousands of satisfied customers</p>
-            <div class="divider-gold"></div>
-        </div>
-        <div class="row g-4">
-            {% for testimonial in testimonials %}
-                <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm testimonial-card">
-                        <div class="card-body p-4">
-                            <div class="mb-2">
-                                {% for i in "12345"|make_list %}
-                                    {% if forloop.counter <= testimonial.rating %}
-                                        <i class="bi bi-star-fill text-warning small"></i>
-                                    {% else %}
-                                        <i class="bi bi-star text-warning small"></i>
-                                    {% endif %}
-                                {% endfor %}
-                            </div>
-                            <p class="card-text text-muted mb-3">"{{ testimonial.content }}"</p>
-                            <div class="d-flex align-items-center">
-                                <div class="rounded-circle text-white d-flex align-items-center justify-content-center me-2" style="width: 40px; height: 40px; background: var(--gradient-gold); color:#0B132B !important;">
-                                    <span class="fw-bold text-dark">{{ testimonial.name|make_list|first|upper }}</span>
-                                </div>
-                                <div>
-                                    <h6 class="mb-0 fw-bold">{{ testimonial.name }}</h6>
-                                    <small class="text-muted">Verified Customer</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-{% endif %}
+{% if testimonials %}<section class="section-space"><div class="container"><div class="section-heading"><p class="eyebrow">Customer feedback</p><h2>Experiences shared by customers</h2></div><div class="row g-4">{% for testimonial in testimonials %}<div class="col-md-4"><article class="feedback-card"><div class="feedback-stars" aria-label="Rated {{ testimonial.rating }} out of 5">{% for i in '12345'|make_list %}{% if forloop.counter <= testimonial.rating %}<i class="bi bi-star-fill" aria-hidden="true"></i>{% endif %}{% endfor %}</div><p>“{{ testimonial.content }}”</p><strong>{{ testimonial.name }}</strong></article></div>{% endfor %}</div></div></section>{% endif %}
 
-<section class="py-5 text-white text-center cta-section cta-photo" style="--cta-img: url('{% static 'images/cta-dusk.jpg' %}');">
-    <div class="container">
-        <h2 class="fw-bold display-6 mb-3">Ready to Get Started?</h2>
-        <p class="lead fs-4 mb-4 mx-auto" style="max-width: 620px;">
-            Join thousands of satisfied customers. Book your ride now and experience premium driver services.
-        </p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="{% url 'accounts:register_customer' %}" class="btn btn-light btn-lg px-5 py-3 fw-semibold text-primary">
-                <i class="bi bi-person-plus me-2"></i>Get Started
-            </a>
-            <a href="{% url 'core:contact' %}" class="btn btn-outline-light btn-lg px-5 py-3 fw-semibold">
-                <i class="bi bi-envelope me-2"></i>Contact Us
-            </a>
-        </div>
-    </div>
-</section>
+<section class="closing-cta"><div class="container"><div class="row align-items-center g-4"><div class="col-lg-8"><p class="eyebrow">Ready when you are</p><h2>Tell us about your trip.</h2><p class="mb-0">Submit a request online or contact us to confirm service and pricing.</p></div><div class="col-lg-4 text-lg-end"><a href="{% url 'bookings:create' %}" class="btn btn-light btn-lg">Request a driver <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a></div></div></div></section>
 {% endblock %}

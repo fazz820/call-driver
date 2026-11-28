@@ -2,6 +2,8 @@ import os
 
 from django.db import models
 
+from .pricing import service_price
+
 
 def service_image_path(instance, filename):
     if instance.id:
@@ -58,6 +60,10 @@ class Service(models.Model):
         indexes = [
             models.Index(fields=['category', 'is_active']),
         ]
+
+    @property
+    def current_price(self):
+        return service_price(self)
 
     def __str__(self):
         return self.name

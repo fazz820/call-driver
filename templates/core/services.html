@@ -1,88 +1,21 @@
 {% extends 'base.html' %}
-{% load static %}
-{% block title %}Our Services{% endblock %}
+{% load static money %}
+{% block title %}Driver Services in Kozhikode{% endblock %}
+{% block meta_description %}Explore fixed-price driver services for your own car in Kozhikode. Contact us to confirm availability for your selected service.{% endblock %}
 {% block body_class %}site-public{% endblock %}
 {% block content %}
-
 <section class="page-hero" style="background-image: url('{% static 'images/services-band.jpg' %}');">
-    <div class="container">
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb mb-3">
-                <li class="breadcrumb-item"><a href="{% url 'core:home' %}" class="text-decoration-none">Home</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Services</li>
-            </ol>
-        </nav>
-        <span class="eyebrow">What We Offer</span>
-        <h1 class="display-5 fw-bold mb-2">Our Services</h1>
-        <p class="lead mb-0">Comprehensive driver services tailored to your needs.</p>
-    </div>
+    <div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li><li class="breadcrumb-item active" aria-current="page">Services</li></ol></nav><p class="eyebrow">Driver-on-call service · Kozhikode</p><h1>Driver services</h1><p class="lead mb-0">Choose a service for your own car. Prices are fixed in INR; confirm driver availability with the team.</p></div>
 </section>
-
-<section class="py-5 bg-white">
-    <div class="container">
-        {% for category in categories %}
-            <div class="mb-5" id="{{ category.slug }}">
-                <div class="d-flex align-items-center mb-4">
-                    {% if category.image %}
-                        <img src="{{ category.image.url }}" alt="{{ category.name }}" class="rounded-circle me-3" width="56" height="56" style="object-fit:cover;border:2px solid rgba(212,175,55,.5);" loading="lazy" decoding="async">
-                    {% else %}
-                        <div class="d-flex align-items-center justify-content-center me-3" style="width: 56px; height: 56px; border-radius: 16px; background: var(--gradient-gold); color:#0B132B;">
-                            <i class="bi bi-{{ category.icon|default:'grid' }} fs-4"></i>
-                        </div>
-                    {% endif %}
-                    <div>
-                        <h3 class="section-title h4 mb-0">{{ category.name }}</h3>
-                        {% if category.description %}
-                            <p class="text-muted mb-0">{{ category.description }}</p>
-                        {% endif %}
-                    </div>
-                </div>
-                <div class="row g-4">
-                    {% for service in category.services.all %}
-                        <div class="col-md-4">
-                            <div class="card h-100 border-0 shadow-sm service-card">
-                                {% if service.image %}
-                                    <a href="{% url 'services:detail' service.slug %}">
-                                        <img src="{{ service.image.url }}" alt="{{ service.name }}" class="card-img-top" style="height:190px;object-fit:cover;" loading="lazy" decoding="async">
-                                    </a>
-                                {% endif %}
-                                <div class="card-body p-4">
-                                    <div class="d-flex justify-content-between align-items-start mb-3">
-                                        <h5 class="fw-bold mb-0">{{ service.name }}</h5>
-                                        <span class="badge bg-primary fs-6">${{ service.base_price }}</span>
-                                    </div>
-                                    <p class="text-muted small">{{ service.description|default:'Professional driver service.' }}</p>
-                                    <hr>
-                                    <div class="d-flex justify-content-between text-muted small">
-                                        <span><i class="bi bi-speedometer2 me-1"></i>${{ service.price_per_km }}/km</span>
-                                        <span><i class="bi bi-clock me-1"></i>{{ service.duration_minutes }} min</span>
-                                    </div>
-                                    <a href="{% url 'services:detail' service.slug %}" class="btn btn-outline-primary btn-sm w-100 mt-3">View Details</a>
-                                </div>
-                            </div>
-                        </div>
-                    {% empty %}
-                        <div class="col-12">
-                            <p class="text-muted">No services available in this category yet.</p>
-                        </div>
-                    {% endfor %}
-                </div>
-            </div>
-        {% empty %}
-            <div class="text-center py-5">
-                <i class="bi bi-grid display-1 text-muted"></i>
-                <h3 class="mt-3 text-muted">No Services Available</h3>
-                <p class="text-muted">Check back later for our service offerings.</p>
-            </div>
-        {% endfor %}
-
-        <div class="text-center text-white rounded-4 p-5 cta-section cta-photo" style="--cta-img: url('{% static 'images/contact-band.jpg' %}');">
-            <h3 class="fw-bold">Ready to Book?</h3>
-            <p class="lead">Choose your service and book a ride in minutes.</p>
-            <a href="{% url 'bookings:create' %}" class="btn btn-light btn-lg px-5 fw-semibold text-primary">
-                <i class="bi bi-car-front me-2"></i>Book Now
-            </a>
-        </div>
-    </div>
-</section>
+<section class="section-space"><div class="container">
+    {% for category in categories %}
+        <section class="service-category mb-5" id="{{ category.slug }}" aria-labelledby="category-{{ category.slug }}">
+            <div class="category-heading">{% if category.image %}<img src="{{ category.image.url }}" alt="" width="56" height="56" loading="lazy">{% else %}<span><i class="bi bi-{{ category.icon|default:'grid' }}" aria-hidden="true"></i></span>{% endif %}<div><h2 id="category-{{ category.slug }}">{{ category.name }}</h2>{% if category.description %}<p>{{ category.description }}</p>{% endif %}</div></div>
+            <div class="row g-4">{% for service in category.services.all %}
+                <div class="col-md-6 col-xl-4"><article class="service-tile h-100">{% if service.image %}<a href="{% url 'services:detail' service.slug %}" class="service-tile-image"><img src="{{ service.image.url }}" alt="{{ service.name }}" width="720" height="420" loading="lazy" decoding="async"></a>{% endif %}<div class="service-tile-content"><p class="eyebrow">{{ category.name }}</p><h3><a href="{% url 'services:detail' service.slug %}">{{ service.name }}</a></h3><p class="service-description">{{ service.description|default:'Professional driver service.' }}</p><div class="price-row"><div><small>Fixed price</small><strong>{{ service.current_price|inr }}</strong></div></div>{% if service.duration_minutes %}<p class="small text-muted mt-2 mb-0">Estimated duration: {{ service.duration_minutes }} minutes</p>{% endif %}<a href="{% url 'services:detail' service.slug %}" class="text-link mt-3 d-inline-block">View service details <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a></div></article></div>
+            {% empty %}<div class="col-12"><p class="text-muted">No services listed in this category right now.</p></div>{% endfor %}</div>
+        </section>
+    {% empty %}<div class="empty-state"><i class="bi bi-car-front" aria-hidden="true"></i><h2>No services listed</h2><p>Contact us to ask about current availability.</p></div>{% endfor %}
+    <div class="closing-cta rounded-4"><div class="container text-center"><h2>Need help choosing?</h2><p>Contact us with your trip details to check service coverage.</p><a href="{% url 'core:contact' %}" class="btn btn-light">Contact the team</a></div></div>
+</div></section>
 {% endblock %}
