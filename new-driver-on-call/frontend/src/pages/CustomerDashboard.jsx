@@ -30,7 +30,7 @@ export default function CustomerDashboard() {
 
   return (
     <>
-      <PageHero eyebrow="Customer dashboard" title={`Hello, ${user?.full_name || user?.username}`} description="Manage your driver bookings and rental requests from one place." canonicalPath="/dashboard" />
+      <PageHero eyebrow="Customer dashboard" title={`Hello, ${user?.full_name || user?.username}`} description="Manage your driver bookings and rental requests from one place." canonicalPath="/dashboard" noindex />
       <section className="section dashboard-section">
         <div className="container dashboard-layout">
           <aside className="dashboard-sidebar">

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { useAuth } from '../context/AuthContext'
@@ -27,7 +27,7 @@ export default function Login() {
 
   return (
     <>
-      <PageHero eyebrow="Customer account" title="Login" description="Log in to view your bookings and manage your details." canonicalPath="/login" />
+      <PageHero eyebrow="Customer account" title="Login" description="Log in to view your bookings and manage your details." canonicalPath="/login" noindex />
       <section className="section auth-section">
         <div className="auth-card">
           <form className="form-grid" onSubmit={submit}>

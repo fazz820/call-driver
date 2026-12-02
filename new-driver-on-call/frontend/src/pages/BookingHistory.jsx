@@ -24,7 +24,7 @@ export default function BookingHistory() {
 
   return (
     <>
-      <PageHero eyebrow="Customer account" title="Booking History" description="View the details and current status of every booking request." canonicalPath="/booking-history" />
+      <PageHero eyebrow="Customer account" title="Booking History" description="View the details and current status of every booking request." canonicalPath="/booking-history" noindex />
       <section className="section dashboard-section">
         <div className="container">
           {error && <div className="form-error">{error}</div>}

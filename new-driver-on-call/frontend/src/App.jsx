@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+﻿import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import ProtectedRoute from './components/ProtectedRoute'
@@ -12,6 +12,9 @@ import Register from './pages/Register'
 import CustomerDashboard from './pages/CustomerDashboard'
 import BookingHistory from './pages/BookingHistory'
 import AdminDashboard from './pages/AdminDashboard'
+import ServiceAreas from './pages/ServiceAreas'
+import KottakkalToKozhikode from './pages/KottakkalToKozhikode'
+import FAQ from './pages/FAQ'
 import { AuthProvider } from './context/AuthContext'
 import { SiteSettingsProvider } from './context/SiteSettingsContext'
 
@@ -26,6 +29,9 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/driver-booking" element={<DriverBooking />} />
               <Route path="/car-rental" element={<CarRental />} />
+              <Route path="/service-areas" element={<ServiceAreas />} />
+              <Route path="/kottakkal-to-kozhikode-driver" element={<KottakkalToKozhikode />} />
+              <Route path="/faq" element={<FAQ />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/login" element={<Login />} />

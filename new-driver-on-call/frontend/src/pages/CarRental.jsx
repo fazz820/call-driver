@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import StatusBadge from '../components/StatusBadge'
 import { api } from '../services/api'
 import { demoVehicles } from '../data/demoVehicles'
 import { useAuth } from '../context/AuthContext'
+import { breadcrumbSchema } from '../data/seo'
 
 const today = new Date().toISOString().slice(0, 10)
 const emptyForm = {
@@ -74,10 +75,12 @@ export default function CarRental() {
   return (
     <>
       <PageHero
-        eyebrow="Car rental"
-        title="Weekly & Monthly Car Rental"
-        description="A practical rental option for NRIs, visiting families and anyone who needs a car in Kerala for weeks or months."
+        eyebrow="Car rental preview"
+        title="Weekly & Monthly Car Rental Preview"
+        description="Car rental preview for NRIs, visiting families and long stays in Kerala. Our primary service is driver-on-call for your own car; rental availability and pricing are confirmed by the team."
         canonicalPath="/car-rental"
+        keywords="car rental Kottakkal, weekly car rental Kerala, monthly car rental Kerala, driver on call Kozhikode"
+        schema={[breadcrumbSchema([['Home', '/'], ['Car Rental', '/car-rental']])]}
       />
 
       <section className="section rental-page-section">
@@ -121,7 +124,7 @@ export default function CarRental() {
             <>
               <div className="rental-notice">
                 <strong>{usingDemo ? 'Sample / demo data' : 'Current fleet'}</strong>
-                <p>{usingDemo ? 'These vehicles, images and prices are illustrative only and will be replaced with real details before launch.' : 'Prices and availability are set by the agency.'}</p>
+                <p>{usingDemo ? 'These vehicles, images and prices are illustrative only and will be replaced with real details before launch. Our primary service is driver-on-call for your own car.' : 'Prices and availability are set by the agency.'}</p>
               </div>
               <div className="filter-row" role="group" aria-label="Filter vehicles by category">
                 {['All', 'Hatchback', 'Sedan', 'SUV'].map((category) => (
@@ -132,7 +135,7 @@ export default function CarRental() {
                 {visible.map((vehicle) => (
                   <article className="vehicle-card" key={vehicle.id}>
                     <div className="vehicle-image">
-                      <img src={vehicle.image || '/images/hero-fallback.svg'} alt={`${vehicle.name} for weekly and monthly rental`} loading="lazy" onError={(e) => { e.currentTarget.src = '/images/hero-fallback.svg' }} />
+                      <img src={vehicle.image || '/images/hero-fallback.svg'} alt={`${vehicle.name} for weekly and monthly rental preview`} loading="lazy" onError={(e) => { e.currentTarget.src = '/images/hero-fallback.svg' }} />
                       {usingDemo && <span className="vehicle-demo">DEMO</span>}
                     </div>
                     <div className="vehicle-body">
@@ -155,9 +158,9 @@ export default function CarRental() {
               </div>
               {visible.length === 0 && <p className="empty-state">No vehicles in this category yet.</p>}
               <div className="rental-help">
-                <h2>Looking for a longer rental?</h2>
-                <p>Tell us your travel plan and we can help arrange a suitable car for several weeks or months.</p>
-                <Link className="button button-primary" to="/contact">Contact Our Team</Link>
+                <h2>Looking for a driver for your own car instead?</h2>
+                <p>Our primary service is professional driver-on-call in Kozhikode, Kottakkal and nearby Kerala areas.</p>
+                <Link className="button button-primary" to="/driver-booking">Book a Driver</Link>
               </div>
             </>
           )}

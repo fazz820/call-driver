@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { useAuth } from '../context/AuthContext'
@@ -30,7 +30,7 @@ export default function Register() {
 
   return (
     <>
-      <PageHero eyebrow="Customer account" title="Customer Registration" description="Create an account to book drivers, request rental cars and track your bookings." canonicalPath="/register" />
+      <PageHero eyebrow="Customer account" title="Customer Registration" description="Create an account to book drivers, request rental cars and track your bookings." canonicalPath="/register" noindex />
       <section className="section auth-section">
         <div className="auth-card">
           <form className="form-grid" onSubmit={submit}>

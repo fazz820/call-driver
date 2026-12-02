@@ -1,19 +1,22 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { useSiteSettings } from '../context/SiteSettingsContext'
+import { phoneLink, whatsappLink } from '../config/site'
 
 const groups = [
   {
     title: 'Services',
     links: [
       { to: '/driver-booking', label: 'Book a Driver' },
-      { to: '/car-rental', label: 'Car Rental' },
-      { to: '/about', label: 'How It Works' },
+      { to: '/car-rental', label: 'Car Rental Preview' },
+      { to: '/service-areas', label: 'Service Areas' },
+      { to: '/kottakkal-to-kozhikode-driver', label: 'Kottakkal to Kozhikode' },
     ],
   },
   {
     title: 'Company',
     links: [
       { to: '/about', label: 'About Us' },
+      { to: '/faq', label: 'FAQ' },
       { to: '/contact', label: 'Contact Us' },
       { to: '/register', label: 'Customer Registration' },
       { to: '/dashboard', label: 'Customer Dashboard' },
@@ -40,8 +43,8 @@ export default function Footer() {
               <small>AGENCY</small>
             </span>
           </div>
-          <p>Reliable driver services and flexible car rentals in Kottakkal and across Kerala.</p>
-          <p className="footer-location">{settings.location}</p>
+          <p>Professional driver-on-call service for your own car in Kozhikode, Kottakkal and nearby Kerala areas. Availability is confirmed before every trip.</p>
+          <p className="footer-location">{settings.address}</p>
         </div>
 
         {groups.map((group) => (
@@ -58,15 +61,15 @@ export default function Footer() {
         <div className="footer-group">
           <h3>Get in Touch</h3>
           <ul className="footer-contact">
-            <li>{settings.phone}</li>
-            <li>{settings.email}</li>
+            <li><a href={phoneLink}>{settings.phone}</a></li>
+            <li><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
           </ul>
-          <Link to="/contact" className="footer-cta">Contact / WhatsApp <span aria-hidden="true">→</span></Link>
+          <a href={whatsappLink} className="footer-cta" target="_blank" rel="noreferrer">WhatsApp <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div className="container footer-bottom">
         <p>© {new Date().getFullYear()} Driver On Call Agency. All rights reserved.</p>
-        <p>Serving Kottakkal, Malappuram & Kerala.</p>
+        <p>Serving Kottakkal, Kozhikode, Malappuram & nearby Kerala areas on enquiry.</p>
       </div>
     </footer>
   )

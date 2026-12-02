@@ -1,11 +1,12 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import PageHero from '../components/PageHero'
 import { api } from '../services/api'
 import { useSiteSettings } from '../context/SiteSettingsContext'
+import { breadcrumbSchema } from '../data/seo'
+import { phoneLink, whatsappLink } from '../config/site'
 
 export default function Contact() {
   const settings = useSiteSettings()
-  const whatsappLink = settings.whatsapp_number ? `https://wa.me/${settings.whatsapp_number}` : '/contact'
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' })
   const [status, setStatus] = useState('')
   const [error, setError] = useState('')
@@ -30,20 +31,25 @@ export default function Contact() {
     <>
       <PageHero
         eyebrow="Contact us"
-        title="Contact & WhatsApp"
-        description="Have a question about a driver booking or a long-term car rental? Send us a message."
+        title="Contact Driver On Call Agency"
+        description="Have a question about a driver booking in Kozhikode, Calicut, Kottakkal, Malappuram or nearby Kerala areas? Send us a message and we will confirm availability."
         canonicalPath="/contact"
+        keywords="Contact call driver Kozhikode, driver on call Kottakkal contact, hire driver in Kozhikode, WhatsApp driver service Calicut"
+        schema={[breadcrumbSchema([['Home', '/'], ['Contact', '/contact']])]}
       />
       <section className="section contact-page-section">
         <div className="container contact-page-grid">
           <div className="contact-details">
-            <h2>Reach us in Kottakkal</h2>
-            <p>We are here to help you plan your journey across Malappuram and Kerala.</p>
+            <h2>Reach us for Kozhikode & Kottakkal driver enquiries</h2>
+            <p>We help with driver-on-call requests for your own car. Coverage depends on trip details and driver availability.</p>
             <div className="contact-detail-item"><span aria-hidden="true">📍</span><div><strong>Address</strong><p>{settings.address}</p></div></div>
-            <div className="contact-detail-item"><span aria-hidden="true">☎</span><div><strong>Phone / WhatsApp</strong><p>{settings.phone}</p></div></div>
-            <div className="contact-detail-item"><span aria-hidden="true">✉</span><div><strong>Email</strong><p>{settings.email}</p></div></div>
-            <a className="button button-primary" href={whatsappLink}>Open WhatsApp</a>
-            <p className="placeholder-note">Contact details are placeholders until the business confirms final values.</p>
+            <div className="contact-detail-item"><span aria-hidden="true">☎</span><div><strong>Phone</strong><p><a href={phoneLink}>{settings.phone}</a></p></div></div>
+            <div className="contact-detail-item"><span aria-hidden="true">💬</span><div><strong>WhatsApp</strong><p><a href={whatsappLink} target="_blank" rel="noreferrer">{settings.phone}</a></p></div></div>
+            <div className="contact-detail-item"><span aria-hidden="true">✉</span><div><strong>Email</strong><p><a href={`mailto:${settings.email}`}>{settings.email}</a></p></div></div>
+            <div className="hero-actions">
+              <a className="button button-primary" href={phoneLink}>Call Now</a>
+              <a className="button button-outline" href={whatsappLink} target="_blank" rel="noreferrer">WhatsApp</a>
+            </div>
           </div>
           <div className="booking-form-card">
             <form className="form-grid" onSubmit={submit}>

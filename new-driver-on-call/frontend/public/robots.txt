@@ -1,4 +1,7 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /booking-history
 
 Sitemap: https://driveroncall.online/sitemap.xml

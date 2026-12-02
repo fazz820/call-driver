@@ -110,7 +110,7 @@ export default function AdminDashboard() {
 
   return (
     <>
-      <PageHero eyebrow="Admin" title="Admin Dashboard" description="Manage bookings, vehicles, drivers and website information." canonicalPath="/admin" />
+      <PageHero eyebrow="Admin" title="Admin Dashboard" description="Manage bookings, vehicles, drivers and website information." canonicalPath="/admin" noindex />
       <section className="section dashboard-section admin-section">
         <div className="container">
           {message && <div className="form-success">{message}</div>}

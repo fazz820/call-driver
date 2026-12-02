@@ -1,9 +1,10 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { api } from '../services/api'
 import { useSiteSettings } from '../context/SiteSettingsContext'
 import { useAuth } from '../context/AuthContext'
+import { breadcrumbSchema, serviceSchema } from '../data/seo'
 
 const today = new Date().toISOString().slice(0, 10)
 const emptyForm = {
@@ -44,9 +45,14 @@ export default function DriverBooking() {
     <>
       <PageHero
         eyebrow="Driver service"
-        title="Book a Driver"
-        description="Tell us where and when you need a driver. We will arrange a professional driver for your own vehicle."
+        title="Book a Driver for Your Own Car"
+        description="Book a professional driver in Kozhikode, Calicut, Kottakkal, Malappuram or nearby Kerala areas. Tell us where and when you need a driver and we will confirm availability."
         canonicalPath="/driver-booking"
+        keywords="Book a Driver in Kozhikode, Hire a Driver in Kozhikode, Call Driver Calicut, Driver in Kottakkal, Driver for Own Car, Driver for Outstation Travel"
+        schema={[
+          serviceSchema('Driver booking for your own car', 'Professional driver-on-call service for your own car in Kozhikode, Kottakkal, Malappuram, Tirur and nearby Kerala areas.', '/driver-booking'),
+          breadcrumbSchema([['Home', '/'], ['Driver Booking', '/driver-booking']]),
+        ]}
       />
 
       <section className="section booking-section">
@@ -70,7 +76,7 @@ export default function DriverBooking() {
               <form className="form-grid" onSubmit={submit}>
                 <div className="form-head">
                   <h2>Driver booking details</h2>
-                  <p>All fields marked * are required.</p>
+                  <p>All fields marked * are required. We provide drivers for your own car.</p>
                 </div>
 
                 <label className="field">
@@ -83,7 +89,7 @@ export default function DriverBooking() {
                 </label>
                 <label className="field">
                   <span>Pickup location *</span>
-                  <input name="pickup_location" value={form.pickup_location} onChange={update} required placeholder="Town, landmark or address" />
+                  <input name="pickup_location" value={form.pickup_location} onChange={update} required placeholder="Kozhikode, Kottakkal, landmark or address" />
                 </label>
                 <label className="field">
                   <span>Destination *</span>
@@ -128,8 +134,13 @@ export default function DriverBooking() {
               <ul>
                 <li><span aria-hidden="true">✓</span> Simple base pricing</li>
                 <li><span aria-hidden="true">✓</span> No kilometre-rate options</li>
-                <li><span aria-hidden="true">✓</span> Price configurable by admin</li>
+                <li><span aria-hidden="true">✓</span> Availability confirmed before trip</li>
               </ul>
+            </div>
+            <div className="aside-card">
+              <h3>Popular routes & areas</h3>
+              <p>Kottakkal to Kozhikode, Calicut city, Malappuram, Tirur and nearby enquiry areas.</p>
+              <Link to="/service-areas" className="inline-link">View service areas <span aria-hidden="true">→</span></Link>
             </div>
             <div className="aside-card">
               <h3>Need help?</h3>

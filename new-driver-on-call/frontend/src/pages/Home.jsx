@@ -1,49 +1,65 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import ServiceCard from '../components/ServiceCard'
 import { useSiteSettings } from '../context/SiteSettingsContext'
+import { FAQ_ITEMS, breadcrumbSchema, faqSchema, organizationSchema, serviceSchema, websiteSchema } from '../data/seo'
+import { phoneLink, whatsappLink } from '../config/site'
 
 const heroImage = 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80'
 const interiorImage = 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=80'
 
-const demoVehicles = [
-  { name: 'Hatchback', category: 'City-friendly', seats: '5 seats', image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80', weekly: '₹10,000', monthly: '₹35,000' },
-  { name: 'Sedan', category: 'Comfortable', seats: '5 seats', image: 'https://images.unsplash.com/photo-1554050857-c84a8abdb5e2?auto=format&fit=crop&w=800&q=80', weekly: '₹14,000', monthly: '₹50,000' },
-  { name: 'SUV', category: 'Family & long trips', seats: '7 seats', image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80', weekly: '₹18,000', monthly: '₹65,000' },
+const reasons = [
+  { icon: '🕒', title: 'On-time pickup', text: 'We plan your driver around your schedule and confirm trip details before dispatch.' },
+  { icon: '✓', title: 'Professional drivers', text: 'Experienced drivers for your own car for local, outstation and family travel.' },
+  { icon: '₹', title: 'Simple, clear pricing', text: 'Driver bookings start at the minimum base amount. No complicated kilometre rates.' },
+  { icon: '🛡', title: 'Made for Kerala families', text: 'Helpful service for local customers, visitors and NRIs who need a driver for their own vehicle.' },
 ]
 
-const reasons = [
-  { icon: '⏱', title: 'On-time pickup', text: 'We plan your driver and vehicle around your schedule.' },
-  { icon: '✓', title: 'Professional drivers', text: 'Experienced drivers for your own vehicle or a rental car.' },
-  { icon: '₹', title: 'Simple, clear pricing', text: 'Driver bookings start at the minimum base amount. No complicated kilometre rates.' },
-  { icon: '♥', title: 'Made for Kerala families', text: 'Helpful service for local customers, visitors and NRIs.' },
+const areas = [
+  { title: 'Kottakkal', text: 'Primary local base for driver-on-call enquiries and Kozhikode trips.' },
+  { title: 'Kozhikode / Calicut', text: 'City travel, drop-offs, pickups and return trips around Kozhikode.' },
+  { title: 'Malappuram', text: 'One-way, return and outstation driver enquiries from Malappuram.' },
+  { title: 'Tirur', text: 'Convenient pickups for coastal and central Kerala trips.' },
+  { title: 'Feroke, Ramanattukara, Kondotty', text: 'Common nearby enquiry areas between Kottakkal, Calicut and Malappuram.' },
+  { title: 'Kunnamangalam, Beypore & Ernakulam', text: 'Additional enquiry areas, subject to driver availability and trip schedule.' },
 ]
 
 export default function Home() {
   const settings = useSiteSettings()
+  const homeFaqs = FAQ_ITEMS.slice(0, 3)
+
   return (
     <>
       <SEO
-        description="Reliable driver booking and flexible weekly/monthly car rental in Kottakkal, Malappuram and across Kerala. Your journey, our responsibility."
+        title="Driver on Call Kozhikode & Kottakkal | Driver for Your Own Car"
+        description="Book a professional driver for your own car in Kozhikode, Calicut, Kottakkal, Malappuram, Tirur and nearby Kerala areas. Kottakkal to Kozhikode driver service with availability confirmed before every trip."
         canonicalPath="/"
+        keywords="Driver on Call Kozhikode, Call Driver Kozhikode, Driver Service Kozhikode, Personal Driver Kozhikode, Professional Driver Kozhikode, Car Driver Service Kozhikode, Driver on Call Calicut, Driver in Kottakkal, Driver Service Malappuram, Hire a Driver in Kozhikode, Driver for Own Car, Kottakkal to Kozhikode driver"
+        schema={[
+          organizationSchema(),
+          websiteSchema(),
+          serviceSchema('Driver on call for your own car', 'Professional driver-on-call service for your own car in Kozhikode, Kottakkal, Malappuram, Tirur and nearby Kerala areas.', '/'),
+          faqSchema(homeFaqs),
+          breadcrumbSchema([['Home', '/']]),
+        ]}
       />
 
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="hero-pill"><span className="pulse-dot" /> Driver service & car rental in Kerala</span>
-            <h1>Your Journey, <em>Our Responsibility.</em></h1>
+            <span className="hero-pill"><span className="pulse-dot" /> Driver service for your own car in Kerala</span>
+            <h1>Driver on Call in Kozhikode, <em>Kottakkal & Nearby Kerala.</em></h1>
             <p className="hero-text">
-              Reliable driver services and flexible car rentals in Kottakkal and across Kerala.
+              Need a call driver in Kozhikode, Calicut or Kottakkal? We provide professional drivers for your own car for local trips, family travel, airport connections and the Kottakkal to Kozhikode route. Availability is confirmed before every trip.
             </p>
             <div className="hero-actions">
               <Link to="/driver-booking" className="button button-primary">Book a Driver <span aria-hidden="true">→</span></Link>
-              <Link to="/car-rental" className="button button-outline">Explore Car Rental</Link>
+              <Link to="/kottakkal-to-kozhikode-driver" className="button button-outline">Kottakkal to Kozhikode</Link>
             </div>
             <div className="hero-meta">
-              <span><span aria-hidden="true">📍</span> Based in Kottakkal, Malappuram</span>
-              <span><span aria-hidden="true">•</span> Service across Kerala</span>
+              <span><span aria-hidden="true">📍</span> Based in {settings.address}</span>
+              <span><span aria-hidden="true">✓</span> Kozhikode, Calicut & nearby enquiries</span>
             </div>
           </div>
 
@@ -51,17 +67,17 @@ export default function Home() {
             <div className="hero-image-wrap">
               <img
                 src={heroImage}
-                alt="A clean car ready for a journey with Driver On Call Agency"
+                alt="Professional driver on call service in Kozhikode and Kottakkal for your own car"
                 onError={(event) => { event.currentTarget.src = '/images/hero-fallback.svg' }}
               />
               <div className="hero-image-overlay" />
             </div>
             <div className="floating-card floating-card-top">
               <span className="floating-icon" aria-hidden="true">🚗</span>
-              <div><strong>Your car, your driver</strong><small>Book by the hour or for the day</small></div>
+              <div><strong>Your car, your driver</strong><small>Hire a driver for your own vehicle</small></div>
             </div>
             <div className="floating-card floating-card-bottom">
-              <span className="floating-icon gold" aria-hidden="true">↗</span>
+              <span className="floating-icon gold" aria-hidden="true">₹</span>
               <div><strong>From ₹{Number(settings.minimumDriverBooking || 500).toLocaleString('en-IN')}</strong><small>Minimum driver booking</small></div>
             </div>
           </div>
@@ -71,29 +87,29 @@ export default function Home() {
       <section className="section services-section">
         <div className="container">
           <SectionHeading
-            eyebrow="What we do"
-            title="Two simple ways to travel with confidence"
-            description="Choose the service that fits your day. Both are designed to be easy to book and easy to understand."
+            eyebrow="Driver services in Kozhikode & Calicut"
+            title="Professional driver service for your own car"
+            description="Choose the service that fits your day. We provide drivers to drive customers' own vehicles - we are not a car rental company."
             align="center"
           />
           <div className="service-grid">
             <ServiceCard
-              icon="🧑‍✈️"
+              icon="🚘"
               tag="Driver service"
-              title="Book a Driver"
-              description="Need someone to drive your own vehicle? We provide professional drivers for local trips, airport runs, family visits and long journeys across Kerala."
-              points={['Drive your own car', 'Pickup from your location', 'Minimum booking ₹500']}
+              title="Book a Driver in Kozhikode"
+              description="Need a personal driver in Kozhikode, Calicut or Kottakkal? We provide professional drivers for your own car for local trips, airport runs, family visits and outstation travel."
+              points={['Drive your own car', 'Local and outstation trips', `Minimum booking ₹${Number(settings.minimumDriverBooking || 500).toLocaleString('en-IN')}`]}
               cta="Book a Driver"
               to="/driver-booking"
             />
             <ServiceCard
-              icon="🚙"
-              tag="Car rental"
-              title="Rent a Car"
-              description="Planning a stay in Kerala? Arrange a car for a week or a month. Ideal for returning NRIs, visiting families and extended holidays."
-              points={['Hatchback, Sedan & SUV', 'Weekly and monthly rental', 'Sample prices shown for preview']}
-              cta="Explore Rentals"
-              to="/car-rental"
+              icon="🗺️"
+              tag="Route focus"
+              title="Kottakkal to Kozhikode Driver"
+              description="One of our most requested routes. Hire a call driver for your own car between Kottakkal, Tirur, Malappuram and Kozhikode with availability confirmed before travel."
+              points={['One-way and return trips', 'Airport and family travel', 'Availability confirmed before booking']}
+              cta="View Route Details"
+              to="/kottakkal-to-kozhikode-driver"
               className="service-card-accent"
             />
           </div>
@@ -105,7 +121,7 @@ export default function Home() {
           <div className="why-image">
             <img
               src={interiorImage}
-              alt="Driver inside a vehicle ready for a customer pickup"
+              alt="Experienced driver providing safe driver service in Kerala"
               loading="lazy"
               onError={(event) => { event.currentTarget.src = '/images/hero-fallback.svg' }}
             />
@@ -113,8 +129,8 @@ export default function Home() {
           <div className="why-content">
             <SectionHeading
               eyebrow="Why choose us"
-              title="A dependable travel partner, right when you need one"
-              description="From a short trip in Kottakkal to a longer journey across Kerala, we focus on making your travel simple and stress-free."
+              title="A dependable driver service in Kozhikode and Kottakkal"
+              description="From a short trip in Kottakkal to a longer journey to Kozhikode or Calicut, we focus on making your travel simple and stress-free."
             />
             <div className="reason-grid">
               {reasons.map((reason) => (
@@ -133,14 +149,14 @@ export default function Home() {
         <div className="container driver-split">
           <div>
             <SectionHeading
-              eyebrow="Driver service"
-              title="You stay comfortable. We handle the driving."
-              description="Share your pickup, destination, date and vehicle type. We will take care of the rest."
+              eyebrow="Book a driver in Kozhikode"
+              title="Hire a driver for your own car, without the stress"
+              description="Share your pickup, destination, date and vehicle type. We will confirm availability and arrange a professional driver for your own vehicle."
             />
             <ol className="steps">
               <li><span>01</span><div><strong>Tell us your journey</strong><p>Fill the simple booking form with your travel details.</p></div></li>
-              <li><span>02</span><div><strong>We arrange the driver</strong><p>A professional driver is assigned for your vehicle and schedule.</p></div></li>
-              <li><span>03</span><div><strong>Travel with peace of mind</strong><p>Track your booking status from your customer dashboard.</p></div></li>
+              <li><span>02</span><div><strong>We confirm availability</strong><p>A professional driver is arranged for your vehicle and schedule, subject to availability.</p></div></li>
+              <li><span>03</span><div><strong>Travel with peace of mind</strong><p>Use your own car while an experienced driver handles the road.</p></div></li>
             </ol>
             <Link to="/driver-booking" className="button button-primary">Book Your Driver <span aria-hidden="true">→</span></Link>
           </div>
@@ -160,35 +176,45 @@ export default function Home() {
 
       <section className="section rental-section">
         <div className="container">
-          <div className="rental-head">
-            <SectionHeading
-              eyebrow="Car rental preview"
-              title="Weekly & monthly cars for your Kerala stay"
-              description="Made for NRIs returning home, families on holiday and anyone who needs a car for several weeks or months."
-            />
-            <span className="demo-badge">Sample / demo data — not final prices</span>
-          </div>
-          <div className="vehicle-grid">
-            {demoVehicles.map((vehicle) => (
-              <article className="vehicle-card" key={vehicle.name}>
-                <div className="vehicle-image">
-                  <img src={vehicle.image} alt={`Sample ${vehicle.name} available for weekly and monthly rental preview`} loading="lazy" onError={(event) => { event.currentTarget.src = '/images/hero-fallback.svg' }} />
-                  <span className="vehicle-demo">DEMO</span>
-                </div>
-                <div className="vehicle-body">
-                  <span className="vehicle-category">{vehicle.category}</span>
-                  <h3>{vehicle.name}</h3>
-                  <p className="vehicle-seats"><span aria-hidden="true">👥</span> {vehicle.seats}</p>
-                  <div className="vehicle-prices">
-                    <div><span>Weekly (sample)</span><strong>{vehicle.weekly}</strong></div>
-                    <div><span>Monthly (sample)</span><strong>{vehicle.monthly}</strong></div>
-                  </div>
-                  <Link to="/car-rental" className="button button-outline button-full">Request This Car</Link>
-                </div>
+          <SectionHeading
+            eyebrow="Service areas near Kozhikode"
+            title="Driver service enquiries across Kottakkal, Kozhikode and nearby Kerala"
+            description="Our primary focus is the Kottakkal to Kozhikode route. We also take driver-on-call enquiries in nearby areas. Coverage depends on the trip and driver availability."
+            align="center"
+          />
+          <div className="area-grid home-areas">
+            {areas.map((area) => (
+              <article key={area.title} className="area-card">
+                <h3>{area.title}</h3>
+                <p>{area.text}</p>
               </article>
             ))}
           </div>
-          <p className="demo-note">Vehicle images, prices and availability above are sample data for preview only and will be replaced with real details.</p>
+          <div className="section-cta-row center">
+            <Link to="/service-areas" className="button button-outline">View All Service Areas</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Common questions"
+            title="Driver on call Kozhikode FAQs"
+            description="Quick answers for customers looking to hire a driver for their own car in Kozhikode, Calicut, Kottakkal and nearby areas."
+          />
+          <div className="seo-faq-list">
+            {homeFaqs.map((item) => (
+              <article key={item.question} className="seo-faq-item">
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </article>
+            ))}
+          </div>
+          <div className="section-cta-row">
+            <p>Looking for more details about driver service in Kozhikode, Malappuram or nearby areas?</p>
+            <Link to="/faq" className="inline-link">Read all FAQs <span aria-hidden="true">→</span></Link>
+          </div>
         </div>
       </section>
 
@@ -196,18 +222,17 @@ export default function Home() {
         <div className="container contact-panel">
           <div>
             <span className="eyebrow">Contact & WhatsApp</span>
-            <h2>Need help choosing the right service?</h2>
-            <p>Talk to our team in Kottakkal. We will help you plan your driver booking or long-term car rental.</p>
+            <h2>Need a driver in Kozhikode, Calicut or Kottakkal?</h2>
+            <p>Talk to our team. We will help you plan a driver booking for your own car and confirm availability before the trip.</p>
             <div className="hero-actions">
-              <Link to="/contact" className="button button-gold">Contact Us <span aria-hidden="true">→</span></Link>
-              <Link to="/contact" className="button button-light">WhatsApp Enquiry</Link>
+              <a href={phoneLink} className="button button-gold">Call +91 79092 51054</a>
+              <a href={whatsappLink} className="button button-light" target="_blank" rel="noreferrer">WhatsApp Enquiry</a>
             </div>
           </div>
           <div className="contact-side">
-            <p><span aria-hidden="true">📍</span> {settings.location}</p>
-            <p><span aria-hidden="true">☎</span> {settings.phone}</p>
-            <p><span aria-hidden="true">✉</span> {settings.email}</p>
-            <small>Phone, email and WhatsApp details are placeholders and will be updated before launch.</small>
+            <p><span aria-hidden="true">📍</span> {settings.address}</p>
+            <p><span aria-hidden="true">☎</span> <a href={phoneLink}>{settings.phone}</a></p>
+            <p><span aria-hidden="true">✉</span> <a href={`mailto:${settings.email}`}>{settings.email}</a></p>
           </div>
         </div>
       </section>

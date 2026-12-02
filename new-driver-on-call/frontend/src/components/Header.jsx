@@ -1,10 +1,13 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 
 const links = [
   { to: '/', label: 'Home' },
   { to: '/driver-booking', label: 'Driver Booking' },
   { to: '/car-rental', label: 'Car Rental' },
+  { to: '/service-areas', label: 'Service Areas' },
+  { to: '/kottakkal-to-kozhikode-driver', label: 'Kottakkal-Kozhikode' },
+  { to: '/faq', label: 'FAQ' },
   { to: '/about', label: 'About Us' },
   { to: '/contact', label: 'Contact' },
 ]
@@ -44,7 +47,7 @@ export default function Header() {
           ))}
           <div className="mobile-nav-actions">
             <Link to="/login" className="text-link" onClick={() => setOpen(false)}>Login</Link>
-            <Link to="/driver-booking" className="button button-primary" onClick={() => setOpen(false)}>Book Now</Link>
+            <Link to="/driver-booking" className="button button-primary" onClick={() => setOpen(false)}>Book a Driver</Link>
           </div>
         </nav>
 
