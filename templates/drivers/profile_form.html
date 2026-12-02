@@ -1,12 +1,15 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Edit Driver Profile - Call Driver Agency{% endblock %}
+{% block title %}Edit Driver Profile{% endblock %}
+{% block body_class %}site-public{% endblock %}
 {% block content %}
+<section class="section-space">
+<div class="container">
 <div class="row justify-content-center">
     <div class="col-md-8">
         <div class="card shadow">
             <div class="card-header bg-dark text-white py-3">
-                <h5 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Edit Driver Profile</h5>
+                <h1 class="h4 mb-0"><i class="bi bi-pencil-square me-2"></i>Edit driver profile</h1>
             </div>
             <div class="card-body p-4">
                 <form method="post" enctype="multipart/form-data">
@@ -90,4 +93,6 @@
         </div>
     </div>
 </div>
+</div>
+</section>
 {% endblock %}

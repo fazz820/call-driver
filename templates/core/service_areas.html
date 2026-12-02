@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Driver Service Areas in Kerala{% endblock %}
+{% block meta_description %}Driver on call service areas in Kerala. Primary focus Kottakkal to Kozhikode, with enquiries in Malappuram, Tirur, Feroke, Ramanattukara, Kondotty, Kunnamangalam, Beypore and Ernakulam. Coverage confirmed before booking.{% endblock %}
+{% block og_title %}Driver Service Areas in Kerala | Call Driver Agency{% endblock %}
+{% block og_description %}Professional driver for your own car in Kottakkal, Kozhikode, Malappuram, Tirur and nearby Kerala locations. Availability confirmed for each trip.{% endblock %}
+{% block body_class %}site-public{% endblock %}
+{% block content %}
+<section class="page-hero" style="background-image: url('{% static 'images/services-band.jpg' %}');">
+    <div class="container">
+        <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Service areas</li>
+            </ol>
+        </nav>
+        <p class="eyebrow">Kerala driver-on-call coverage</p>
+        <h1>Driver service areas in Kerala</h1>
+        <p class="lead mb-0">Call Driver Agency provides drivers for your own car. Our primary focus is the Kottakkal to Kozhikode route. We also take enquiries in nearby Kerala areas, with availability confirmed before every trip.</p>
+    </div>
+</section>
+
+<section class="section-space">
+    <div class="container">
+        <div class="section-heading">
+            <p class="eyebrow">Where we drive</p>
+            <h2>Professional drivers for your own car across central and north Kerala</h2>
+            <p>Each area below is served through the same request process: choose a service, share your trip details, and wait for our team to confirm the driver.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4" id="kottakkal"><div class="area-card"><p class="eyebrow">Primary focus</p><h2>Kottakkal driver service</h2><p>Kottakkal is our key service area. Request a driver for local trips, family visits, hospital appointments, or the popular Kottakkal to Kozhikode route. Availability is confirmed before travel.</p><a href="{% url 'core:kottakkal_to_kozhikode' %}">Kottakkal to Kozhikode driver service</a></div></div>
+            <div class="col-md-6 col-lg-4" id="kozhikode"><div class="area-card"><p class="eyebrow">Kozhikode / Calicut</p><h2>Kozhikode driver on call</h2><p>Need a driver in Kozhikode or Calicut? We handle city travel, station/airport connections, business trips and return journeys. Share pickup, destination and timing for confirmation.</p><a href="{% url 'bookings:create' %}">Request a Kozhikode driver</a></div></div>
+            <div class="col-md-6 col-lg-4" id="malappuram"><div class="area-card"><p class="eyebrow">Malappuram district</p><h2>Malappuram driver service</h2><p>Professional drivers for your own car in Malappuram for one-way, return and outstation trips. We confirm driver availability based on your route and schedule.</p><a href="{% url 'core:services' %}">View driver services</a></div></div>
+            <div class="col-md-6 col-lg-4" id="tirur"><div class="area-card"><p class="eyebrow">Tirur</p><h2>Tirur driver service</h2><p>For Tirur pickups, family functions, hospital visits and longer Kerala trips, send your trip details. We will confirm whether a driver is available for your requested time.</p><a href="{% url 'core:contact' %}">Ask about Tirur availability</a></div></div>
+            <div class="col-md-6 col-lg-4" id="nearby"><div class="area-card"><p class="eyebrow">Nearby enquiry areas</p><h2>Feroke, Ramanattukara, Kondotty, Kunnamangalam, Beypore</h2><p>We take driver-on-call enquiries in these nearby areas around Kozhikode and Malappuram. These are handled as availability-based enquiries, not guaranteed coverage claims.</p><a href="{% url 'core:contact' %}">Check nearby area coverage</a></div></div>
+            <div class="col-md-6 col-lg-4" id="ernakulam"><div class="area-card"><p class="eyebrow">Ernakulam / Kochi</p><h2>Ernakulam driver service</h2><p>We take enquiries for Ernakulam and Kochi trips, including city travel and airport connections, subject to driver availability and trip schedule.</p><a href="{% url 'core:contact' %}">Ask about Ernakulam trips</a></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="section-space bg-soft">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-7">
+                <p class="eyebrow">One service, many trip types</p>
+                <h2>Driver on call for local, airport and outstation travel</h2>
+                <p>The same driver-on-call model applies across these areas. You use your own car, and a professional driver handles the journey. Common requests include city travel, airport transfers, family events, hospital visits and one-way or return trips between towns.</p>
+                <p class="mb-0">Browse the listed services to see what is currently available, then send a request with your pickup and destination.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="detail-card">
+                    <h3>Helpful links</h3>
+                    <ul class="detail-list">
+                        <li><span>Primary route</span><a href="{% url 'core:kottakkal_to_kozhikode' %}">Kottakkal to Kozhikode</a></li>
+                        <li><span>All services</span><a href="{% url 'core:services' %}">Driver services</a></li>
+                        <li><span>Questions</span><a href="{% url 'core:faq' %}">Read the FAQ</a></li>
+                        <li><span>Booking</span><a href="{% url 'bookings:create' %}">Request a driver</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="closing-cta">
+    <div class="container text-center">
+        <p class="eyebrow">Check your route</p>
+        <h2>Tell us where you are travelling.</h2>
+        <p>Share your pickup area, destination and travel time. We will confirm availability.</p>
+        <a class="btn btn-light btn-lg" href="{% url 'core:contact' %}">Contact us</a>
+    </div>
+</section>
+{% endblock %}

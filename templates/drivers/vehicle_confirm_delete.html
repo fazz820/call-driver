@@ -1,15 +1,18 @@
 {% extends 'base.html' %}
-{% block title %}Remove Vehicle - Call Driver Agency{% endblock %}
+{% block title %}Remove Vehicle{% endblock %}
+{% block body_class %}site-public{% endblock %}
 {% block content %}
+<section class="section-space">
+<div class="container">
 <div class="row justify-content-center">
     <div class="col-md-5">
         <div class="card shadow border-danger">
             <div class="card-header bg-danger text-white text-center py-3">
-                <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Remove Vehicle</h5>
+                <h1 class="h4 mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Remove vehicle</h1>
             </div>
             <div class="card-body text-center p-4">
                 <i class="bi bi-car-front display-3 text-danger"></i>
-                <h5 class="mt-3">Are you sure?</h5>
+                <h2 class="h5 mt-3">Are you sure?</h2>
                 <p class="text-muted">
                     You are about to remove <strong>{{ object.make }} {{ object.model }}</strong>
                     ({{ object.license_plate }}). This action cannot be undone.
@@ -29,4 +32,6 @@
         </div>
     </div>
 </div>
+</div>
+</section>
 {% endblock %}

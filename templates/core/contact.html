@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Contact Call Driver Agency in Kozhikode{% endblock %}
-{% block meta_description %}Contact Call Driver Agency to ask about driver service availability in Kozhikode and nearby areas, confirm listed INR pricing, or send a trip enquiry.{% endblock %}
+{% block title %}Contact Us for Driver Service in Kottakkal & Kozhikode{% endblock %}
+{% block meta_description %}Contact Call Driver Agency to check driver availability in Kottakkal, Kozhikode, Malappuram, Tirur and Ernakulam, or to send a trip enquiry.{% endblock %}
+{% block og_title %}Contact Call Driver Agency | Kottakkal & Kozhikode Driver Service{% endblock %}
 {% block body_class %}site-public{% endblock %}
 {% block content %}
 
@@ -13,23 +14,23 @@
                 <li class="breadcrumb-item active" aria-current="page">Contact</li>
             </ol>
         </nav>
-        <span class="eyebrow">Get In Touch</span>
-        <h1 class="display-5 fw-bold mb-2">Contact Us</h1>
-        <p class="lead mb-0">We'd love to hear from you. Get in touch with us.</p>
+        <span class="eyebrow">Get in touch</span>
+        <h1 class="display-5 fw-bold mb-2">Contact Call Driver Agency</h1>
+        <p class="lead mb-0">Ask about driver availability in Kottakkal, Kozhikode, Malappuram, Tirur or Ernakulam, or send us your trip details.</p>
     </div>
 </section>
 
 <section class="py-4 bg-white">
     <div class="container">
         <div class="text-center call-banner p-4 shadow-sm">
-            <h4 class="fw-bold mb-2"><i class="bi bi-telephone-fill text-primary me-2"></i>Need a Driver? Call Us: <a href="tel:{{ settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-'|default:'+917909251054' }}" class="text-decoration-none">{{ settings.contact_phone|default:'+91 79092 51054' }}</a></h4>
+            <h2 class="h4 fw-bold mb-2"><i class="bi bi-telephone-fill text-primary me-2"></i>Need a driver? Call us: <a href="tel:{{ settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-'|default:'+917909251054' }}" class="text-decoration-none">{{ settings.contact_phone|default:'+91 79092 51054' }}</a></h2>
             <p class="text-muted mb-3 small">Contact us to check current driver and service availability.</p>
             <div class="d-flex justify-content-center gap-2 flex-wrap">
                 <a href="tel:{{ settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-'|default:'+917909251054' }}" class="btn btn-primary px-4">
                     <i class="bi bi-telephone-fill me-2"></i>Call Now
                 </a>
                 {% if settings.contact_phone %}
-                    <a href="https://wa.me/{{ settings.contact_phone|cut:' '|cut:'+'|cut:'('|cut:')'|cut:'-' }}" target="_blank" rel="noopener" class="btn btn-whatsapp px-4">
+                    <a href="https://wa.me/{{ settings.contact_phone|cut:' '|cut:'+'|cut:'('|cut:')'|cut:'-' }}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp px-4">
                         <i class="bi bi-whatsapp me-2"></i>WhatsApp
                     </a>
                 {% endif %}
@@ -49,35 +50,35 @@
                         <div class="contact-chip">
                             <div class="ci"><i class="bi bi-envelope"></i></div>
                             <div>
-                                <h6 class="fw-bold mb-1">Email</h6>
+                                <h3 class="h6 fw-bold mb-1">Email</h3>
                                 {% if settings.contact_email %}<p class="mb-0 text-muted"><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a></p>{% endif %}
                             </div>
                         </div>
                         <div class="contact-chip">
                             <div class="ci"><i class="bi bi-telephone"></i></div>
                             <div>
-                                <h6 class="fw-bold mb-1">Phone</h6>
+                                <h3 class="h6 fw-bold mb-1">Phone</h3>
                                 <p class="mb-0 text-muted">{{ settings.contact_phone|default:'+91 79092 51054' }}</p>
                             </div>
                         </div>
                         <div class="contact-chip">
                             <div class="ci"><i class="bi bi-geo-alt"></i></div>
                             <div>
-                                <h6 class="fw-bold mb-1">Address</h6>
+                                <h3 class="h6 fw-bold mb-1">Address</h3>
                                 {% if settings.address %}<p class="mb-0 text-muted">{{ settings.address }}</p>{% endif %}
                             </div>
                         </div>
                         <div class="contact-chip">
                             <div class="ci"><i class="bi bi-clock"></i></div>
                             <div>
-                                <h6 class="fw-bold mb-1">Working Hours</h6>
+                                <h3 class="h6 fw-bold mb-1">Working Hours</h3>
                                 {% if settings.working_hours %}<p class="mb-0 text-muted">{{ settings.working_hours }}</p>{% endif %}
                             </div>
                         </div>
                     </div>
                     {% if settings.facebook_url or settings.twitter_url or settings.instagram_url or settings.linkedin_url %}
                         <hr class="my-4">
-                        <h6 class="fw-bold mb-3">Follow Us</h6>
+                        <h3 class="h6 fw-bold mb-3">Follow us</h3>
                         <div class="d-flex gap-2">
                             {% if settings.facebook_url %}
                                 <a href="{{ settings.facebook_url }}" class="btn btn-outline-primary btn-sm rounded-circle" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
@@ -96,11 +97,14 @@
                 {% else %}
                     <p class="text-muted">Contact information coming soon.</p>
                 {% endif %}
+                <hr class="my-4">
+                <h3 class="h6 fw-bold mb-2">Service areas and route details</h3>
+                <p class="small mb-0">See <a href="{% url 'core:service_areas' %}">driver service areas</a>, the <a href="{% url 'core:kottakkal_to_kozhikode' %}">Kottakkal to Kozhikode route</a>, or read the <a href="{% url 'core:faq' %}">FAQ</a> before you book.</p>
             </div>
             <div class="col-lg-7">
                 <div class="card border-0 shadow-sm">
                     <div class="card-body p-4 p-lg-5">
-                        <h4 class="fw-bold mb-4">Send us a Message</h4>
+                        <h2 class="h4 fw-bold mb-4">Send us a message</h2>
                         <form method="post">
                             {% csrf_token %}
                             <div class="row g-3">

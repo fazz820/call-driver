@@ -13,4 +13,11 @@ urlpatterns = [
     path('services/', views.services, name='services'),
     path('drivers/', views.drivers, name='drivers'),
     path('contact/', views.contact, name='contact'),
+    path('service-areas/', views.service_areas, name='service_areas'),
+    path(
+        'kottakkal-to-kozhikode-driver/',
+        views.kottakkal_to_kozhikode,
+        name='kottakkal_to_kozhikode',
+    ),
+    path('faq/', views.faq, name='faq'),
 ]

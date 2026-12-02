@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf0f6"/>
+      <stop offset="1" stop-color="#b9c9d8"/>
+    </linearGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3c5f"/>
+      <stop offset="1" stop-color="#0b1f3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="920" cy="180" r="90" fill="#fff" opacity=".42"/>
+  <path d="M0 620 L1200 430 L1200 800 L0 800Z" fill="#8fa5b8" opacity=".45"/>
+  <path d="M0 700 Q600 560 1200 690 L1200 800 L0 800Z" fill="#60788f" opacity=".55"/>
+  <path d="M0 760 Q600 640 1200 750" stroke="#fff" stroke-width="6" stroke-dasharray="34 34" opacity=".7" fill="none"/>
+  <g transform="translate(135 280)">
+    <path d="M80 250 L150 95 Q165 60 205 55 L535 55 Q575 60 595 95 L665 250Z" fill="url(#car)"/>
+    <path d="M175 105 Q190 80 220 78 L345 78 L345 200 L130 200Z" fill="#c9deed" opacity=".9"/>
+    <path d="M365 78 L520 78 Q550 80 565 105 L610 200 L365 200Z" fill="#a9c7dc" opacity=".9"/>
+    <rect x="60" y="195" width="625" height="90" rx="40" fill="url(#car)"/>
+    <rect x="250" y="210" width="250" height="18" rx="9" fill="#d4a24c" opacity=".9"/>
+    <circle cx="200" cy="285" r="58" fill="#0b1f3a"/>
+    <circle cx="200" cy="285" r="28" fill="#dfe8ef"/>
+    <circle cx="545" cy="285" r="58" fill="#0b1f3a"/>
+    <circle cx="545" cy="285" r="28" fill="#dfe8ef"/>
+    <rect x="85" y="160" width="45" height="24" rx="10" fill="#f6cf77"/>
+    <rect x="620" y="160" width="40" height="24" rx="10" fill="#f6cf77"/>
+  </g>
+</svg>

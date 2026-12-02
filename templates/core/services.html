@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
 {% load static money %}
-{% block title %}Driver Services in Kozhikode{% endblock %}
-{% block meta_description %}Explore fixed-price driver services for your own car in Kozhikode. Contact us to confirm availability for your selected service.{% endblock %}
+{% block title %}Driver Services in Kottakkal & Kozhikode{% endblock %}
+{% block meta_description %}Explore driver-on-call services for your own car in Kottakkal, Kozhikode, Malappuram, Tirur and Ernakulam. Compare listed services and request a booking.{% endblock %}
+{% block og_title %}Driver Services in Kottakkal & Kozhikode | Call Driver Agency{% endblock %}
 {% block body_class %}site-public{% endblock %}
 {% block content %}
 <section class="page-hero" style="background-image: url('{% static 'images/services-band.jpg' %}');">
-    <div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li><li class="breadcrumb-item active" aria-current="page">Services</li></ol></nav><p class="eyebrow">Driver-on-call service · Kozhikode</p><h1>Driver services</h1><p class="lead mb-0">Choose a service for your own car. Prices are fixed in INR; confirm driver availability with the team.</p></div>
+    <div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li><li class="breadcrumb-item active" aria-current="page">Services</li></ol></nav><p class="eyebrow">Driver-on-call · Kottakkal, Kozhikode &amp; nearby</p><h1>Driver services for your own car</h1><p class="lead mb-0">Choose a service for a local trip, the Kottakkal–Kozhikode route, an airport transfer or an outstation journey. Prices are fixed in INR; confirm driver availability with the team.</p></div>
 </section>
 <section class="section-space"><div class="container">
     {% for category in categories %}
@@ -15,7 +16,12 @@
                 <div class="col-md-6 col-xl-4"><article class="service-tile h-100">{% if service.image %}<a href="{% url 'services:detail' service.slug %}" class="service-tile-image"><img src="{{ service.image.url }}" alt="{{ service.name }}" width="720" height="420" loading="lazy" decoding="async"></a>{% endif %}<div class="service-tile-content"><p class="eyebrow">{{ category.name }}</p><h3><a href="{% url 'services:detail' service.slug %}">{{ service.name }}</a></h3><p class="service-description">{{ service.description|default:'Professional driver service.' }}</p><div class="price-row"><div><small>Fixed price</small><strong>{{ service.current_price|inr }}</strong></div></div>{% if service.duration_minutes %}<p class="small text-muted mt-2 mb-0">Estimated duration: {{ service.duration_minutes }} minutes</p>{% endif %}<a href="{% url 'services:detail' service.slug %}" class="text-link mt-3 d-inline-block">View service details <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a></div></article></div>
             {% empty %}<div class="col-12"><p class="text-muted">No services listed in this category right now.</p></div>{% endfor %}</div>
         </section>
-    {% empty %}<div class="empty-state"><i class="bi bi-car-front" aria-hidden="true"></i><h2>No services listed</h2><p>Contact us to ask about current availability.</p></div>{% endfor %}
-    <div class="closing-cta rounded-4"><div class="container text-center"><h2>Need help choosing?</h2><p>Contact us with your trip details to check service coverage.</p><a href="{% url 'core:contact' %}" class="btn btn-light">Contact the team</a></div></div>
+    {% empty %}<div class="empty-state"><i class="bi bi-car-front" aria-hidden="true"></i><h2>No services listed</h2><p>Contact us to ask about current availability for your route.</p><a href="{% url 'core:contact' %}" class="btn btn-primary mt-2">Contact the team</a></div>{% endfor %}
+    <div class="row g-4 mt-2">
+        <div class="col-md-4"><div class="area-card"><h3>Kottakkal to Kozhikode</h3><p>See details for one of our most requested routes.</p><a href="{% url 'core:kottakkal_to_kozhikode' %}">Route details</a></div></div>
+        <div class="col-md-4"><div class="area-card"><h3>Service areas</h3><p>Check coverage in Kottakkal, Kozhikode, Malappuram, Tirur and Ernakulam.</p><a href="{% url 'core:service_areas' %}">View areas</a></div></div>
+        <div class="col-md-4"><div class="area-card"><h3>Questions</h3><p>Read answers about using your own car and requesting a driver.</p><a href="{% url 'core:faq' %}">Read the FAQ</a></div></div>
+    </div>
+    <div class="closing-cta rounded-4 mt-4"><div class="container text-center"><h2>Need help choosing?</h2><p>Contact us with your trip details to check service coverage.</p><a href="{% url 'core:contact' %}" class="btn btn-light">Contact the team</a></div></div>
 </div></section>
 {% endblock %}

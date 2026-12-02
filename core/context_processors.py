@@ -1,6 +1,13 @@
-from .models import SiteSettings
+from .business import get_site_settings
+from .seo import breadcrumb_schema, organization_schema, schema_json, website_schema
 
 
-def site_settings(request):
-    settings = SiteSettings.objects.first()
-    return {'site_settings': settings}
+def site_context(request):
+    return {
+        'site_settings': get_site_settings(),
+        'organization_schema_json': schema_json(
+            organization_schema(request),
+            website_schema(request),
+            breadcrumb_schema(request),
+        ),
+    }

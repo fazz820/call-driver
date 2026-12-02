@@ -1,12 +1,15 @@
 {% extends 'base.html' %}
-{% block title %}My Profile - Call Driver Agency{% endblock %}
+{% block title %}My Profile{% endblock %}
+{% block body_class %}site-public{% endblock %}
 {% block content %}
+<section class="section-space">
+<div class="container">
 <div class="row">
     <div class="col-md-4">
         <div class="card shadow mb-4">
             <div class="card-header bg-dark text-white text-center py-3">
                 <i class="bi bi-person-circle display-4"></i>
-                <h5 class="mt-2 mb-0">{{ user.get_full_name|default:user.email }}</h5>
+                <h1 class="h5 mt-2 mb-0">{{ user.get_full_name|default:user.email }}</h1>
                 <span class="badge bg-{% if user.user_type == 'customer' %}primary{% elif user.user_type == 'driver' %}success{% else %}secondary{% endif %} mt-1">
                     <i class="bi bi-{% if user.user_type == 'customer' %}person{% elif user.user_type == 'driver' %}car-front{% else %}shield-check{% endif %} me-1"></i>
                     {{ user.get_user_type_display }}
@@ -32,7 +35,7 @@
     <div class="col-md-8">
         <div class="card shadow">
             <div class="card-header bg-dark text-white py-3">
-                <h5 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Edit Profile</h5>
+                <h2 class="h5 mb-0"><i class="bi bi-pencil-square me-2"></i>Edit profile</h2>
             </div>
             <div class="card-body p-4">
                 <form method="post">
@@ -58,4 +61,6 @@
         </div>
     </div>
 </div>
+</div>
+</section>
 {% endblock %}

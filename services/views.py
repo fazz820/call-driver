@@ -1,5 +1,7 @@
 from django.shortcuts import get_object_or_404, render
 
+from core.seo import schema_json, service_breadcrumb_schema, service_schema
+
 from .models import Service
 
 
@@ -11,4 +13,8 @@ def service_detail(request, slug):
     return render(request, 'core/service_detail.html', {
         'service': service,
         'related_services': related_services,
+        'service_schema_json': schema_json(
+            service_schema(request, service),
+            service_breadcrumb_schema(request, service),
+        ),
     })

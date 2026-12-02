@@ -1,29 +1,30 @@
 {% extends 'base.html' %}
-{% block title %}Driver Registration - Call Driver Agency{% endblock %}
+{% block title %}Driver Registration{% endblock %}
+{% block meta_description %}Register as a professional driver with Call Driver Agency for trips in Kottakkal, Kozhikode and nearby areas.{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% block body_class %}site-public{% endblock %}
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow">
-            <div class="card-header bg-success text-white text-center py-3">
-                <h4 class="mb-0"><i class="bi bi-person-plus me-2"></i>Driver Registration</h4>
-            </div>
-            <div class="card-body p-4">
-                <form method="post">
-                    {% csrf_token %}
-                    {% include 'includes/form.html' %}
-                    <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-success btn-lg">
-                            <i class="bi bi-person-check me-2"></i>Register as Driver
-                        </button>
-                    </div>
-                </form>
-            </div>
-            <div class="card-footer bg-light text-center py-3">
-                <p class="mb-0">Already have an account?
-                    <a href="{% url 'accounts:login' %}">Login here</a>
-                </p>
+<section class="section-space">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="booking-card">
+                    <p class="eyebrow">Driver account</p>
+                    <h1 class="h3 mb-2">Driver registration</h1>
+                    <p class="text-muted mb-4">Add your licence and vehicle details so our team can review your profile for trips in Kottakkal, Kozhikode and nearby areas.</p>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {% include 'includes/form.html' %}
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-person-check me-2" aria-hidden="true"></i>Register as driver
+                            </button>
+                        </div>
+                    </form>
+                    <p class="mt-4 mb-0 text-center text-muted">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+                </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 {% endblock %}

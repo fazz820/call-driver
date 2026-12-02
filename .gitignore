@@ -38,3 +38,10 @@ Thumbs.db
 
 .vercel
 .env*
+
+# Untracked prototype/build artifacts
+new-driver-on-call/**/node_modules/
+new-driver-on-call/**/.venv/
+new-driver-on-call/**/dist/
+new-driver-on-call/**/__pycache__/
+new-driver-on-call/**/.env
