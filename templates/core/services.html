@@ -1,27 +1,31 @@
 {% extends 'base.html' %}
 {% load static money %}
-{% block title %}Driver Services in Kottakkal & Kozhikode{% endblock %}
-{% block meta_description %}Explore driver-on-call services for your own car in Kottakkal, Kozhikode, Malappuram, Tirur and Ernakulam. Compare listed services and request a booking.{% endblock %}
-{% block og_title %}Driver Services in Kottakkal & Kozhikode | Call Driver Agency{% endblock %}
+{% block title %}Driver Services in Kottakkal, Calicut & Malappuram{% endblock %}
+{% block meta_description %}Explore driver services for your own car, including local trips, airport transfers and outstation travel in Kottakkal, Calicut and Malappuram.{% endblock %}
+{% block og_title %}Driver Services in Kottakkal, Calicut & Malappuram | Call Driver Agency{% endblock %}
+{% block og_description %}Explore driver services for your own car, including local trips, airport transfers and outstation travel in Kottakkal, Calicut and Malappuram.{% endblock %}
 {% block body_class %}site-public{% endblock %}
 {% block content %}
 <section class="page-hero" style="background-image: url('{% static 'images/services-band.jpg' %}');">
-    <div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li><li class="breadcrumb-item active" aria-current="page">Services</li></ol></nav><p class="eyebrow">Driver-on-call · Kottakkal, Kozhikode &amp; nearby</p><h1>Driver services for your own car</h1><p class="lead mb-0">Choose a service for a local trip, the Kottakkal–Kozhikode route, an airport transfer or an outstation journey. Prices are fixed in INR; confirm driver availability with the team.</p></div>
+    <div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li><li class="breadcrumb-item active" aria-current="page">Services</li></ol></nav><p class="eyebrow">Professional Driver Services</p><h1>Driver Services for Your Own Car</h1><p class="lead mb-0">Choose from call driver, personal driver, wedding driver, valet parking, airport pickup, patient pickup, family trip and outstation driver services. We confirm availability before every trip.</p></div>
 </section>
-<section class="section-space"><div class="container">
-    {% for category in categories %}
-        <section class="service-category mb-5" id="{{ category.slug }}" aria-labelledby="category-{{ category.slug }}">
-            <div class="category-heading">{% if category.image %}<img src="{{ category.image.url }}" alt="" width="56" height="56" loading="lazy">{% else %}<span><i class="bi bi-{{ category.icon|default:'grid' }}" aria-hidden="true"></i></span>{% endif %}<div><h2 id="category-{{ category.slug }}">{{ category.name }}</h2>{% if category.description %}<p>{{ category.description }}</p>{% endif %}</div></div>
-            <div class="row g-4">{% for service in category.services.all %}
-                <div class="col-md-6 col-xl-4"><article class="service-tile h-100">{% if service.image %}<a href="{% url 'services:detail' service.slug %}" class="service-tile-image"><img src="{{ service.image.url }}" alt="{{ service.name }}" width="720" height="420" loading="lazy" decoding="async"></a>{% endif %}<div class="service-tile-content"><p class="eyebrow">{{ category.name }}</p><h3><a href="{% url 'services:detail' service.slug %}">{{ service.name }}</a></h3><p class="service-description">{{ service.description|default:'Professional driver service.' }}</p><div class="price-row"><div><small>Fixed price</small><strong>{{ service.current_price|inr }}</strong></div></div>{% if service.duration_minutes %}<p class="small text-muted mt-2 mb-0">Estimated duration: {{ service.duration_minutes }} minutes</p>{% endif %}<a href="{% url 'services:detail' service.slug %}" class="text-link mt-3 d-inline-block">View service details <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a></div></article></div>
-            {% empty %}<div class="col-12"><p class="text-muted">No services listed in this category right now.</p></div>{% endfor %}</div>
-        </section>
-    {% empty %}<div class="empty-state"><i class="bi bi-car-front" aria-hidden="true"></i><h2>No services listed</h2><p>Contact us to ask about current availability for your route.</p><a href="{% url 'core:contact' %}" class="btn btn-primary mt-2">Contact the team</a></div>{% endfor %}
-    <div class="row g-4 mt-2">
-        <div class="col-md-4"><div class="area-card"><h3>Kottakkal to Kozhikode</h3><p>See details for one of our most requested routes.</p><a href="{% url 'core:kottakkal_to_kozhikode' %}">Route details</a></div></div>
-        <div class="col-md-4"><div class="area-card"><h3>Service areas</h3><p>Check coverage in Kottakkal, Kozhikode, Malappuram, Tirur and Ernakulam.</p><a href="{% url 'core:service_areas' %}">View areas</a></div></div>
-        <div class="col-md-4"><div class="area-card"><h3>Questions</h3><p>Read answers about using your own car and requesting a driver.</p><a href="{% url 'core:faq' %}">Read the FAQ</a></div></div>
+<section class="section-space">
+    <div class="container">
+        <div class="section-heading"><p class="eyebrow">What We Offer</p><h2>Reliable Driver Services Across Kerala</h2><p>Our driver-on-call services are designed for customers who want to travel in their own car with a professional driver. For weekly or monthly vehicle needs, see our separate <a href="{% url 'core:car_rental' %}">Car Rental enquiry page</a>.</p></div>
+        <div class="detail-card mb-5">
+            <p class="eyebrow">Local &amp; Outstation</p>
+            <h2>Driver Services for Local and Outstation Travel</h2>
+            <p class="mb-0">We offer driver services for customers who need a professional driver for their own car. Whether you require a local driver service, airport transfer assistance or an outstation driver, you can contact us to discuss your requirements. Our driver booking service covers Kottakkal, Calicut, Malappuram and selected nearby locations.</p>
+        </div>
+        {% for category in categories %}
+            <section class="service-category mb-5" id="{{ category.slug }}" aria-labelledby="category-{{ category.slug }}">
+                <div class="category-heading">{% if category.image %}<img src="{{ category.image.url }}" alt="" width="56" height="56" loading="lazy">{% else %}<span><i class="bi bi-{{ category.icon|default:'grid' }}" aria-hidden="true"></i></span>{% endif %}<div><h2 id="category-{{ category.slug }}">{{ category.name }}</h2>{% if category.description %}<p>{{ category.description }}</p>{% endif %}</div></div>
+                <div class="row g-4">{% for service in category.services.all %}
+                    <div class="col-md-6 col-xl-4"><article class="service-tile h-100">{% if service.image %}<a href="{% url 'services:detail' service.slug %}" class="service-tile-image"><img src="{{ service.image.url }}" alt="{{ service.name }}" width="720" height="420" loading="lazy" decoding="async"></a>{% endif %}<div class="service-tile-content"><p class="eyebrow">{{ category.name }}</p><h3><a href="{% url 'services:detail' service.slug %}">{{ service.name }}</a></h3><p class="service-description">{{ service.description|default:'Professional driver service for your own car.' }}</p><div class="price-row"><div><small>Fixed price</small><strong>{{ service.current_price|inr }}</strong></div></div>{% if service.duration_minutes %}<p class="small text-muted mt-2 mb-0">Estimated duration: {{ service.duration_minutes }} minutes</p>{% endif %}<a href="{% url 'services:detail' service.slug %}" class="text-link mt-3 d-inline-block">View service details <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a></div></article></div>
+                {% empty %}<div class="col-12"><p class="text-muted">No services listed in this category right now.</p></div>{% endfor %}</div>
+            </section>
+        {% empty %}<div class="empty-state"><i class="bi bi-car-front" aria-hidden="true"></i><h2>No services listed</h2><p>Contact us to ask about current availability for your trip.</p><a href="{% url 'core:contact' %}" class="btn btn-primary mt-2">Contact the team</a></div>{% endfor %}
+        <div class="closing-cta rounded-4 mt-4"><div class="container text-center"><h2>Need a driver in Kozhikode, Kottakkal, Tirur or Ernakulam?</h2><p>Tell us your trip details and we will confirm availability.</p><a href="{% url 'bookings:create' %}" class="btn btn-light">Request a driver</a></div></div>
     </div>
-    <div class="closing-cta rounded-4 mt-4"><div class="container text-center"><h2>Need help choosing?</h2><p>Contact us with your trip details to check service coverage.</p><a href="{% url 'core:contact' %}" class="btn btn-light">Contact the team</a></div></div>
-</div></section>
+</section>
 {% endblock %}

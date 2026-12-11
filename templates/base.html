@@ -5,24 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#11233f">
-    <meta name="description" content="{% block meta_description %}Professional driver on call service in Kerala. Hire a verified driver for your own car in Kottakkal, Kozhikode, Malappuram, Tirur and Ernakulam. Check availability and request a booking.{% endblock %}">
+    <meta name="description" content="{% block meta_description %}Professional driver service in Kerala. Hire a driver for your own car in Calicut, Kottakkal, Malappuram, Tirur and Ernakulam. Contact us to confirm availability.{% endblock %}">
     {% if user.is_authenticated %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="{% block robots %}index, follow, max-image-preview:large{% endblock %}">{% endif %}
     <link rel="canonical" href="{% block canonical_url %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
-    <title>{% block title %}Driver On Call in Kerala{% endblock %} | Call Driver Agency</title>
+    <title>{% block title %}Professional Driver Service in Kerala{% endblock %} | Call Driver Agency</title>
     <meta property="og:type" content="{% block og_type %}website{% endblock %}">
-    <meta property="og:site_name" content="{% if site_settings %}{{ site_settings.site_name }}{% else %}Call Driver Agency{% endif %}">
-    <meta property="og:title" content="{% block og_title %}{% block title_plain %}Driver On Call in Kerala{% endblock %} | Call Driver Agency{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}Professional driver for your own car in Kottakkal, Kozhikode, Malappuram, Tirur and nearby Kerala areas. Contact us to confirm availability.{% endblock %}">
+    <meta property="og:site_name" content="{{ site_settings.site_name|default:'Call Driver Agency' }}">
+    <meta property="og:title" content="{% block og_title %}{% block title_plain %}Professional Driver Service in Kerala{% endblock %} | Call Driver Agency{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Professional driver on call service in Calicut, Kottakkal, Malappuram, Tirur and Ernakulam. Contact us to confirm availability.{% endblock %}">
     <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
     <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/hero-luxury-car.jpg' %}{% endblock %}">
     <meta property="og:image:width" content="1600">
     <meta property="og:image:height" content="1067">
     <meta property="og:locale" content="en_IN">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{% block twitter_title %}Driver On Call in Kerala | Call Driver Agency{% endblock %}">
-    <meta name="twitter:description" content="{% block twitter_description %}Professional driver for your own car in Kottakkal, Kozhikode, Malappuram, Tirur and nearby Kerala areas.{% endblock %}">
+    <meta name="twitter:title" content="{% block twitter_title %}Professional Driver Service in Kerala | Call Driver Agency{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Driver on call, personal driver, airport pickup and outstation driver service in Calicut, Kottakkal, Malappuram, Tirur and Ernakulam.{% endblock %}">
     <meta name="twitter:image" content="{% block twitter_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/hero-luxury-car.jpg' %}{% endblock %}">
     <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/favicon.svg' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -37,9 +38,8 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <nav class="navbar navbar-expand-lg sticky-top" aria-label="Main navigation">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'core:home' %}">
-                <span class="brand-mark"><i class="bi bi-steering-wheel" aria-hidden="true"></i></span>
-                <span>{% if site_settings and site_settings.site_name %}{{ site_settings.site_name }}{% else %}Call Driver Agency{% endif %}</span>
+            <a class="navbar-brand brand-logo-link" href="{% url 'core:home' %}" aria-label="Call Driver Agency home">
+                <img src="{% static 'images/logo-call-driver-agency.svg' %}" alt="Call Driver Agency - Your Trusted Driving Partner" class="brand-logo" width="420" height="84" decoding="async">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -49,16 +49,13 @@
                     <li class="nav-item"><a class="nav-link" href="{% url 'core:home' %}">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'core:about' %}">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'core:services' %}">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'core:car_rental' %}">Car Rental</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'core:drivers' %}">Drivers</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'core:contact' %}">Contact</a></li>
                 </ul>
                 <ul class="navbar-nav align-items-lg-center gap-lg-1">
                     {% if user.is_authenticated %}
-                        {% if user.user_type == 'driver' %}
-                            <li class="nav-item"><a class="nav-link" href="{% url 'drivers:dashboard' %}">Dashboard</a></li>
-                        {% elif user.user_type == 'admin' %}
-                            <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:admin_dashboard' %}">Admin</a></li>
-                        {% endif %}
+                        {% if user.user_type == 'driver' %}<li class="nav-item"><a class="nav-link" href="{% url 'drivers:dashboard' %}">Dashboard</a></li>{% elif user.user_type == 'admin' %}<li class="nav-item"><a class="nav-link" href="{% url 'dashboard:admin_dashboard' %}">Admin</a></li>{% endif %}
                         <li class="nav-item"><a class="nav-link" href="{% url 'bookings:list' %}">{% if user.user_type == 'driver' %}My Trips{% else %}My Bookings{% endif %}</a></li>
                         {% if user.user_type == 'customer' %}<li class="nav-item"><a class="btn btn-primary nav-cta" href="{% url 'bookings:create' %}">Request a driver</a></li>{% endif %}
                         <li class="nav-item dropdown">
@@ -72,7 +69,7 @@
                         </li>
                     {% else %}
                         <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}">Log in</a></li>
-                        <li class="nav-item"><a class="btn btn-primary nav-cta" href="{% url 'accounts:register_customer' %}">Request a driver</a></li>
+                        <li class="nav-item"><a class="btn btn-primary nav-cta" href="{% url 'bookings:create' %}">Request a driver</a></li>
                     {% endif %}
                     {% if site_settings.contact_phone %}<li class="nav-item ms-lg-2"><a class="nav-link nav-phone" href="tel:{{ site_settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}"><i class="bi bi-telephone me-1" aria-hidden="true"></i>{{ site_settings.contact_phone }}</a></li>{% endif %}
                 </ul>
@@ -88,9 +85,11 @@
     <footer class="site-footer">
         <div class="container py-5">
             <div class="row g-4">
-                <div class="col-lg-5">
-                    <a class="footer-brand" href="{% url 'core:home' %}"><i class="bi bi-steering-wheel me-2" aria-hidden="true"></i>{% if site_settings and site_settings.site_name %}{{ site_settings.site_name }}{% else %}Call Driver Agency{% endif %}</a>
-                    <p class="footer-copy mt-3 mb-0">Professional drivers for your own car in Kottakkal, Kozhikode, Malappuram, Tirur and Ernakulam. Contact us to check availability.</p>
+                <div class="col-lg-4">
+                    <a class="footer-brand footer-brand-logo" href="{% url 'core:home' %}" aria-label="Call Driver Agency home">
+                        <img src="{% static 'images/logo-call-driver-agency-light.svg' %}" alt="Call Driver Agency - Your Trusted Driving Partner" class="footer-logo" width="420" height="84" loading="lazy" decoding="async">
+                    </a>
+                    <p class="footer-copy mt-3 mb-0">Professional driver service for your own car in Calicut, Kottakkal, Malappuram, Tirur and Ernakulam. Contact us to confirm availability.</p>
                     {% if site_settings.facebook_url or site_settings.twitter_url or site_settings.instagram_url or site_settings.linkedin_url %}
                         <div class="d-flex gap-2 mt-3" aria-label="Social media">
                             {% if site_settings.facebook_url %}<a href="{{ site_settings.facebook_url }}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>{% endif %}
@@ -103,26 +102,36 @@
                 <div class="col-6 col-lg-2">
                     <h6>Explore</h6>
                     <ul class="footer-links">
-                        <li><a href="{% url 'core:about' %}">About</a></li><li><a href="{% url 'core:services' %}">Services</a></li><li><a href="{% url 'core:drivers' %}">Drivers</a></li><li><a href="{% url 'core:contact' %}">Contact</a></li><li><a href="{% url 'core:kottakkal_to_kozhikode' %}">Kottakkal to Kozhikode</a></li><li><a href="{% url 'core:service_areas' %}">Service areas</a></li><li><a href="{% url 'core:faq' %}">FAQ</a></li>
+                        <li><a href="{% url 'core:about' %}">About</a></li>
+                        <li><a href="{% url 'core:services' %}">Services</a></li>
+                        <li><a href="{% url 'core:car_rental' %}">Car Rental</a></li>
+                        <li><a href="{% url 'core:drivers' %}">Drivers</a></li>
+                        <li><a href="{% url 'core:service_areas' %}">Service Areas</a></li>
+                        <li><a href="{% url 'core:faq' %}">FAQ</a></li>
+                        <li><a href="{% url 'core:terms' %}">Terms &amp; Conditions</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-lg-2">
                     <h6>Customer</h6>
                     <ul class="footer-links">
-                        <li><a href="{% url 'accounts:login' %}">Log in</a></li><li><a href="{% url 'accounts:register_customer' %}">Create account</a></li><li><a href="{% url 'bookings:create' %}">Request a driver</a></li>
+                        <li><a href="{% url 'accounts:login' %}">Log in</a></li>
+                        <li><a href="{% url 'accounts:register_customer' %}">Create account</a></li>
+                        <li><a href="{% url 'bookings:create' %}">Request a driver</a></li>
+                        <li><a href="{% url 'core:contact' %}">Contact</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-3">
+                <div class="col-lg-4">
                     <h6>Contact</h6>
                     <ul class="footer-links contact-links">
                         {% if site_settings.contact_email %}<li><a href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a></li>{% endif %}
                         {% if site_settings.contact_phone %}<li><a href="tel:{{ site_settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_settings.contact_phone }}</a></li>{% endif %}
-                        {% if site_settings.address %}<li>{{ site_settings.address }}</li>{% endif %}
-                        {% if site_settings.working_hours %}<li>{{ site_settings.working_hours }}</li>{% endif %}
+                        {% if site_settings.contact_phone %}<li><a href="https://wa.me/{{ site_settings.contact_phone|cut:' '|cut:'+'|cut:'('|cut:')'|cut:'-' }}" target="_blank" rel="noopener noreferrer">WhatsApp: {{ site_settings.contact_phone }}</a></li>{% endif %}
+                        <li>{{ site_settings.address|default:'Thalakkadathur, Tirur, Kerala, India.' }}</li>
+                        <li>{{ site_settings.working_hours|default:'Mon - Sun: 24/7' }}</li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom mt-4 pt-3">&copy; {% now 'Y' %} {% if site_settings %}{{ site_settings.site_name }}{% else %}Call Driver Agency{% endif %}. All rights reserved.</div>
+            <div class="footer-bottom mt-4 pt-3">&copy; {% now 'Y' %} {{ site_settings.site_name|default:'Call Driver Agency' }}. All rights reserved.</div>
         </div>
     </footer>
 

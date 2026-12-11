@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Weekly & Monthly Car Rental in Kerala | Call Driver Agency{% endblock %}
+{% block meta_description %}Weekly and monthly car rental enquiries in Kozhikode, Kottakkal, Tirur and Ernakulam. Contact Call Driver Agency for availability, pricing and rental terms. Car rental is separate from driver-on-call services.{% endblock %}
+{% block og_title %}Weekly & Monthly Car Rental in Kerala | Call Driver Agency{% endblock %}
+{% block og_description %}Enquire for weekly or monthly car rental in Kozhikode, Kottakkal, Tirur and Ernakulam. Availability and terms confirmed by our team.{% endblock %}
+{% block body_class %}site-public{% endblock %}
+{% block content %}
+<section class="page-hero" style="background-image: url('{% static 'images/fleet-sedan.jpg' %}');">
+    <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li><li class="breadcrumb-item active" aria-current="page">Car Rental</li></ol></nav>
+        <p class="eyebrow">Weekly &amp; Monthly Rental</p>
+        <h1>Car Rental Enquiries</h1>
+        <p class="lead mb-0">Need a vehicle for a week or a month? Contact us for weekly and monthly car rental availability in Kozhikode, Kottakkal, Tirur and Ernakulam. This service is separate from our driver-on-call offering.</p>
+    </div>
+</section>
+
+<section class="section-space">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <p class="eyebrow">How It Works</p>
+                <h2>Simple Weekly &amp; Monthly Rental Enquiry</h2>
+                <p>We handle car rental as an enquiry-based service. Share your rental period, location and requirements, and our team will confirm availability, vehicle options, pricing and terms before anything is finalized.</p>
+                <div class="row g-3 mt-1">
+                    <div class="col-sm-6"><div class="feature-card"><i class="bi bi-calendar-week" aria-hidden="true"></i><h3>Weekly Rental</h3><p>Suitable for short-term needs, visitors, business travel or temporary vehicle requirements.</p></div></div>
+                    <div class="col-sm-6"><div class="feature-card"><i class="bi bi-calendar-month" aria-hidden="true"></i><h3>Monthly Rental</h3><p>Suitable for longer personal or business use where you need a vehicle for an extended period.</p></div></div>
+                </div>
+                <div class="notice-box mt-4">
+                    <i class="bi bi-info-circle" aria-hidden="true"></i>
+                    <div><strong>Important:</strong> Car rental is handled separately from Call Driver services. We do not list hourly or daily rental pricing on this page. All availability, vehicle details, pricing and terms are confirmed after enquiry.</div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="detail-card">
+                    <p class="eyebrow">Enquire Now</p>
+                    <h3>Contact for Availability</h3>
+                    <p>Tell us your required dates, location and rental period. We will respond with available options.</p>
+                    <ul class="detail-list">
+                        <li><span>Phone</span><a href="tel:{{ site_settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_settings.contact_phone }}</a></li>
+                        <li><span>WhatsApp</span><a href="https://wa.me/{{ site_settings.contact_phone|cut:' '|cut:'+'|cut:'('|cut:')'|cut:'-' }}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></li>
+                        <li><span>Address</span><strong>{{ site_settings.address }}</strong></li>
+                        <li><span>Service areas</span><strong>Kozhikode, Kottakkal, Tirur, Ernakulam</strong></li>
+                    </ul>
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="{% url 'core:contact' %}" class="btn btn-primary">Send Rental Enquiry</a>
+                        <a href="tel:{{ site_settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}" class="btn btn-outline-primary">Call {{ site_settings.contact_phone }}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

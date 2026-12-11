@@ -1,20 +1,19 @@
 from .models import SiteSettings
 
+PUBLIC_PHONE = '+91 79092 51054'
+PUBLIC_ADDRESS = 'Thalakkadathur, Tirur, Kerala, India.'
+
 DEFAULT_BUSINESS = {
     'site_name': 'Call Driver Agency',
-    'tagline': 'Your Reliable Travel Partner',
-    'contact_phone': '+91 79092 51054',
+    'tagline': 'Professional driver service for your own car in Kerala',
+    'contact_phone': PUBLIC_PHONE,
     'contact_email': 'info@calldriveragency.com',
-    'address': 'Thalakkadathur, Tirur\nMalappuram, Kerala - 676103',
+    'address': PUBLIC_ADDRESS,
     'working_hours': 'Mon - Sun: 24/7',
 }
 
 
 def get_site_settings():
-    """Return SiteSettings with public business details filled from safe defaults.
-
-    Values are only patched in memory; nothing is written to the database.
-    """
     settings_obj = SiteSettings.objects.first()
     if settings_obj is None:
         settings_obj = SiteSettings(**DEFAULT_BUSINESS)
@@ -23,4 +22,6 @@ def get_site_settings():
         if not getattr(settings_obj, field, ''):
             setattr(settings_obj, field, value)
 
+    settings_obj.contact_phone = PUBLIC_PHONE
+    settings_obj.address = PUBLIC_ADDRESS
     return settings_obj

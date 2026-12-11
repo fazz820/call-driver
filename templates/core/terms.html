@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Terms and Conditions | Call Driver Agency{% endblock %}
+{% block meta_description %}Read the terms and conditions for Call Driver Agency driver services and car rental enquiries in Kerala. Includes booking, customer responsibilities, payments, cancellations and liability information.{% endblock %}
+{% block og_title %}Terms and Conditions | Call Driver Agency{% endblock %}
+{% block body_class %}site-public{% endblock %}
+{% block content %}
+<section class="page-hero" style="background-image: url('{% static 'images/contact-band.jpg' %}');">
+    <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li><li class="breadcrumb-item active" aria-current="page">Terms &amp; Conditions</li></ol></nav>
+        <p class="eyebrow">Legal</p>
+        <h1>Terms and Conditions</h1>
+        <p class="lead mb-0">These terms explain how Call Driver Agency handles driver service requests, bookings, customer responsibilities, payments and car rental enquiries. Please review them before using our services.</p>
+    </div>
+</section>
+
+<section class="section-space">
+    <div class="container">
+        <div class="legal-shell">
+            <p class="legal-updated">Last updated: {% now "F j, Y" %}</p>
+
+            <div class="notice-box mb-4">
+                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                <div><strong>Important notice:</strong> This page is provided for general business information and should be reviewed by a qualified legal professional before publication as final legal terms.</div>
+            </div>
+
+            <article class="legal-section">
+                <h2>1. Service Scope</h2>
+                <p>Call Driver Agency provides professional drivers for customer-owned vehicles, subject to availability and confirmation. Our services may include call driver, personal driver, temporary driver, wedding driver, valet parking, airport pickup and drop, patient pickup and drop, family trips, outstation trips and related driver services. Car rental enquiries are handled separately and are limited to weekly and monthly rental enquiries unless otherwise confirmed in writing by our team.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>2. Booking and Confirmation</h2>
+                <p>All service requests are subject to review and confirmation. A booking request submitted through our website, phone or WhatsApp does not guarantee service until Call Driver Agency confirms availability, timing and applicable service details. Customers should provide accurate pickup, destination, date, time and contact information when making an enquiry.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>3. Customer Responsibilities</h2>
+                <p>Customers are responsible for ensuring that the vehicle provided for driver service is in safe, roadworthy and legally compliant condition. This includes valid registration, insurance, pollution certificate, permits where required, and sufficient fuel for the trip. Customers must provide accurate trip details and treat drivers respectfully and lawfully throughout the service.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>4. Driver Conduct and Service Standards</h2>
+                <p>We aim to provide professional, courteous and responsible drivers. Customers should communicate trip requirements clearly and report any service concern to Call Driver Agency as soon as possible. Drivers may refuse to operate a vehicle or continue a trip if they reasonably believe the vehicle is unsafe, illegal to operate, or if the requested service involves unlawful, abusive or unsafe conditions.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>5. Pricing, Payments and Charges</h2>
+                <p>Prices displayed for listed driver services are fixed service prices as shown at the time of booking, unless a different arrangement is explicitly confirmed by Call Driver Agency. Any tolls, parking fees, interstate permits, entry charges, waiting charges, accommodation, food or other trip-related expenses are the customer's responsibility unless clearly agreed otherwise in advance. Car rental pricing is provided only after enquiry and confirmation.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>6. Cancellations and Changes</h2>
+                <p>Customers should inform us as early as possible if they need to cancel or change a booking. Cancellation timing, applicable charges, refunds or rescheduling options may depend on the service type, notice period and driver allocation status. Call Driver Agency reserves the right to reschedule, decline or cancel a request where availability, safety, legal compliance or operational conditions prevent service delivery.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>7. Waiting Time, Delays and Route Changes</h2>
+                <p>Estimated arrival times, trip durations and route timings are indicative and may be affected by traffic, weather, road conditions, customer delays or other factors outside our reasonable control. Significant changes to pickup time, route, destination or waiting time should be communicated promptly and may affect service availability or charges.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>8. Liability and Insurance</h2>
+                <p>Call Driver Agency takes reasonable care in coordinating driver services, but customers remain responsible for their vehicle, its legal compliance, and any insurance coverage applicable to the vehicle and trip. To the extent permitted by applicable law, Call Driver Agency is not responsible for losses, delays, damages, penalties, third-party claims or expenses arising from inaccurate customer information, unsafe or non-compliant vehicle condition, customer instructions, traffic conditions, acts of third parties, or events beyond our reasonable control. Nothing in these terms limits any liability that cannot be excluded under applicable law.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>9. Car Rental Enquiries</h2>
+                <p>Car rental is offered as a separate enquiry-based service for weekly and monthly periods only. Vehicle availability, model, condition, pricing, deposit, documentation, insurance, usage limits and rental terms will be communicated at the time of enquiry and confirmed before any rental agreement is finalized. Call Driver Agency does not guarantee the availability of any specific vehicle unless confirmed in writing.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>10. Privacy and Communication</h2>
+                <p>When you contact us or submit a request, we may collect information such as your name, phone number, email address, pickup details and trip requirements to respond to your enquiry and coordinate service. We use this information only for legitimate business communication and service delivery. Customers should avoid sharing unnecessary sensitive information through enquiry forms.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>11. Updates to These Terms</h2>
+                <p>Call Driver Agency may update these Terms and Conditions from time to time to reflect service, operational or legal changes. The latest version published on this page applies from the date of update. Continued use of our website or services after changes are published indicates acceptance of the updated terms.</p>
+            </article>
+
+            <article class="legal-section">
+                <h2>12. Contact</h2>
+                <p>For questions about these terms, service availability, bookings or car rental enquiries, contact Call Driver Agency at <a href="tel:{{ site_settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_settings.contact_phone }}</a> or visit our <a href="{% url 'core:contact' %}">contact page</a>.</p>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

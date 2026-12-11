@@ -1,13 +1,45 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}About Our Kottakkal & Kozhikode Driver Service{% endblock %}
-{% block meta_description %}Learn about Call Driver Agency, a driver-on-call service for your own car in Kottakkal, Kozhikode, Malappuram, Tirur and Ernakulam. Contact the team to check trip availability.{% endblock %}
-{% block og_title %}About Our Kottakkal & Kozhikode Driver Service | Call Driver Agency{% endblock %}
+{% block title %}About Us | Professional Driver Service in Kerala{% endblock %}
+{% block meta_description %}Learn about Call Driver Agency, providing professional drivers for your own car in Kottakkal, Kozhikode, Malappuram, Tirur and nearby areas.{% endblock %}
+{% block og_title %}About Us | Professional Driver Service in Kerala{% endblock %}
+{% block og_description %}Learn about Call Driver Agency, providing professional drivers for your own car in Kottakkal, Kozhikode, Malappuram, Tirur and nearby areas.{% endblock %}
 {% block body_class %}site-public{% endblock %}
 {% block content %}
-<section class="page-hero about-hero" style="background-image: url('{% static 'images/fleet-sedan.jpg' %}');"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li><li class="breadcrumb-item active" aria-current="page">About</li></ol></nav><p class="eyebrow">About us</p><h1>Call Driver Agency</h1><p class="lead mb-0">A driver for your own car in Kottakkal, Kozhikode and nearby Kerala towns, with availability confirmed for your trip.</p></div></section>
-<section class="section-space"><div class="container"><div class="row g-5 align-items-center"><div class="col-lg-6"><p class="eyebrow">Who we are</p><h2>Driver service for your own vehicle</h2><p class="lead">Call Driver Agency helps customers request professional drivers for personal travel.</p><div class="text-muted">{% if settings.about_text %}{{ settings.about_text|linebreaks }}{% else %}<p>Choose a listed service, share your pickup location, destination, and preferred time, and contact our team to confirm driver availability. Prices are fixed for each service. We serve enquiries in Kottakkal, Kozhikode, Malappuram, Tirur and Ernakulam; coverage depends on the trip.</p>{% endif %}</div><div class="d-flex flex-wrap gap-2 mt-2"><a href="{% url 'core:services' %}" class="btn btn-primary">Explore services</a><a href="{% url 'core:service_areas' %}" class="btn btn-outline-primary">View service areas</a></div></div><div class="col-lg-6"><img src="{% static 'images/about-chauffeur.jpg' %}" alt="A professional driver beside a vehicle" class="img-fluid rounded-4 shadow" width="900" height="650" loading="lazy" decoding="async"></div></div></div></section>
-<section class="section-space bg-soft"><div class="container"><div class="section-heading"><p class="eyebrow">How it works</p><h2>A clear booking request</h2><p>Contact the team for confirmation before making trip plans.</p></div><div class="row g-4"><div class="col-md-4"><div class="process-card"><span class="process-number">01</span><i class="bi bi-card-checklist" aria-hidden="true"></i><h3>Choose a service</h3><p>Review available services and listed fares in INR.</p></div></div><div class="col-md-4"><div class="process-card"><span class="process-number">02</span><i class="bi bi-geo-alt" aria-hidden="true"></i><h3>Share your trip</h3><p>Provide pickup, destination, and the requested time in IST.</p></div></div><div class="col-md-4"><div class="process-card"><span class="process-number">03</span><i class="bi bi-chat-square-text" aria-hidden="true"></i><h3>Confirm details</h3><p>Check fixed service pricing and driver availability with the team.</p></div></div></div></div></section>
-<section class="section-space"><div class="container"><div class="section-heading"><p class="eyebrow">Coverage</p><h2>Where we take driver requests</h2><p>The same request process applies across these areas. Coverage depends on the trip and driver availability.</p></div><div class="row g-4"><div class="col-md-6 col-lg-3"><div class="area-card"><h3>Kottakkal</h3><p>Local trips and the Kottakkal–Kozhikode route.</p><a href="{% url 'core:kottakkal_to_kozhikode' %}">Route details</a></div></div><div class="col-md-6 col-lg-3"><div class="area-card"><h3>Kozhikode</h3><p>City travel and pickups in and around Calicut.</p><a href="{% url 'core:service_areas' %}#kozhikode">Kozhikode coverage</a></div></div><div class="col-md-6 col-lg-3"><div class="area-card"><h3>Malappuram &amp; Tirur</h3><p>One-way, return and outstation enquiries.</p><a href="{% url 'core:service_areas' %}#malappuram">Malappuram coverage</a></div></div><div class="col-md-6 col-lg-3"><div class="area-card"><h3>Ernakulam</h3><p>City and airport enquiries, subject to availability.</p><a href="{% url 'core:service_areas' %}#ernakulam">Ernakulam coverage</a></div></div></div><div class="text-center mt-4"><a href="{% url 'core:faq' %}" class="btn btn-outline-primary">Read common questions</a></div></div></section>
-<section class="closing-cta"><div class="container text-center"><p class="eyebrow">Kottakkal &amp; Kozhikode, Kerala</p><h2>Have a trip in mind?</h2><p>Ask us about pickup and destination coverage before booking.</p><a class="btn btn-light" href="{% url 'core:contact' %}">Contact us</a></div></section>
+<section class="page-hero about-hero" style="background-image: url('{% static 'images/fleet-sedan.jpg' %}');"><div class="container"><nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li><li class="breadcrumb-item active" aria-current="page">About</li></ol></nav><p class="eyebrow">About Us</p><h1>Professional Driver Service You Can Trust</h1><p class="lead mb-0">Call Driver Agency helps customers travel comfortably in their own car with a professional, reliable driver across Kozhikode, Kottakkal, Tirur and Ernakulam.</p></div></section>
+
+<section class="section-space">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <p class="eyebrow">Who We Are</p>
+                <h2>Driver on Call for Your Own Car</h2>
+                <p>Call Driver Agency is a Kerala-based driver service focused on making travel easier, safer and more comfortable. We provide professional drivers for your own vehicle, so you can keep the comfort of your car while leaving the driving to an experienced professional.</p>
+                <p>Our services cover everyday needs and special occasions, including call driver requests, personal driver support, temporary drivers, wedding drivers, valet parking, airport pickup and drop, patient pickup and drop, family trips and outstation travel. For longer vehicle needs, we also handle weekly and monthly car rental enquiries separately.</p>
+                <h2 class="h3 mt-4">Your Trusted Partner for Reliable Driver Services</h2>
+                <p>We aim to provide a reliable driver service for individuals and families who prefer travelling in their own vehicles. As a driver agency serving Kottakkal, Calicut, Malappuram and nearby areas, we focus on making driver booking simple and convenient. Our goal is to connect customers with professional drivers based on their travel requirements.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{% url 'core:services' %}" class="btn btn-primary">Explore Services</a>
+                    <a href="{% url 'core:contact' %}" class="btn btn-outline-primary">Contact Us</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="premium-panel">
+                    <p class="eyebrow">Our Promise</p>
+                    <h3>Clear, Professional Service</h3>
+                    <ul class="check-list">
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Professional drivers for customer-owned vehicles</li>
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Primary focus on Kozhikode (Calicut), with service in Kottakkal, Tirur and Ernakulam</li>
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Availability confirmed before every trip</li>
+                        <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Simple booking by call, WhatsApp or online request</li>
+                    </ul>
+                    <div class="contact-compact mt-4">
+                        <div><small>Phone / WhatsApp</small><a href="tel:{{ site_settings.contact_phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_settings.contact_phone }}</a></div>
+                        <div><small>Address</small><span>{{ site_settings.address }}</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

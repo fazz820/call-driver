@@ -11,12 +11,13 @@ from .business import get_site_settings
 
 PUBLIC_ROUTES = (
     ('core:home', '1.0', 'weekly'),
-    ('core:about', '0.8', 'monthly'),
+    ('core:about', '0.7', 'monthly'),
     ('core:services', '0.9', 'weekly'),
-    ('core:drivers', '0.8', 'monthly'),
-    ('core:contact', '0.8', 'monthly'),
+    ('core:drivers', '0.7', 'monthly'),
+    ('core:contact', '0.9', 'monthly'),
     ('core:service_areas', '0.9', 'monthly'),
-    ('core:kottakkal_to_kozhikode', '1.0', 'monthly'),
+    ('core:car_rental', '0.8', 'monthly'),
+    ('core:terms', '0.4', 'yearly'),
     ('core:faq', '0.7', 'monthly'),
 )
 
@@ -93,10 +94,11 @@ def organization_schema(request):
         '@id': _absolute(request, '/#organization'),
         'name': business.site_name or 'Call Driver Agency',
         'description': (
-            'Professional driver-on-call service for your own car in Kerala, '
-            'with primary focus on Kottakkal to Kozhikode and enquiries in '
-            'Malappuram, Tirur, Feroke, Ramanattukara, Kondotty, Kunnamangalam, '
-            'Beypore and Ernakulam.'
+            'Call Driver Agency provides professional call driver and driver-on-call '
+            'services for your own car in Calicut, Kottakkal, Malappuram, Tirur '
+            'and nearby Kerala areas. Services include local and outstation travel, '
+            'airport transfers, family trips and temporary driver support, with '
+            'availability confirmed before booking.'
         ),
         'url': _site_url(request),
         'telephone': business.contact_phone or '',
@@ -104,16 +106,11 @@ def organization_schema(request):
         'image': _absolute(request, '/static/images/hero-luxury-car.jpg'),
         'priceRange': 'INR',
         'areaServed': [
-            {'@type': 'City', 'name': 'Kottakkal'},
             {'@type': 'City', 'name': 'Kozhikode'},
             {'@type': 'City', 'name': 'Calicut'},
+            {'@type': 'City', 'name': 'Kottakkal'},
             {'@type': 'City', 'name': 'Malappuram'},
             {'@type': 'City', 'name': 'Tirur'},
-            {'@type': 'Place', 'name': 'Feroke'},
-            {'@type': 'Place', 'name': 'Ramanattukara'},
-            {'@type': 'Place', 'name': 'Kondotty'},
-            {'@type': 'Place', 'name': 'Kunnamangalam'},
-            {'@type': 'Place', 'name': 'Beypore'},
             {'@type': 'City', 'name': 'Ernakulam'},
             {'@type': 'City', 'name': 'Kochi'},
             {'@type': 'State', 'name': 'Kerala'},
@@ -123,16 +120,15 @@ def organization_schema(request):
             'streetAddress': address,
             'addressLocality': 'Tirur',
             'addressRegion': 'Kerala',
-            'postalCode': '676103',
             'addressCountry': 'IN',
         },
         'openingHoursSpecification': {
             '@type': 'OpeningHoursSpecification',
-            'dayOfWeek': ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+            'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
             'opens': '00:00',
             'closes': '23:59',
         },
-        'serviceType': 'Driver on call for customer-owned vehicles',
+        'serviceType': 'Professional driver service for customer-owned vehicles',
     }
     if business.working_hours:
         schema['openingHours'] = business.working_hours
@@ -161,7 +157,8 @@ BREADCRUMB_LABELS = {
     '/contact/': 'Contact',
     '/faq/': 'FAQ',
     '/service-areas/': 'Service Areas',
-    '/kottakkal-to-kozhikode-driver/': 'Kottakkal to Kozhikode Driver Service',
+    '/car-rental/': 'Car Rental',
+    '/terms-and-conditions/': 'Terms and Conditions',
 }
 
 

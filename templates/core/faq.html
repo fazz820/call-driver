@@ -1,42 +1,27 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Driver Service FAQs{% endblock %}
-{% block meta_description %}Answers about driver-on-call service in Kottakkal, Kozhikode, Malappuram, Tirur and Ernakulam: how booking works, using your own car, availability and fares.{% endblock %}
+{% block title %}Driver Service FAQs | Call Driver Agency{% endblock %}
+{% block meta_description %}Answers about driver-on-call service in Kozhikode, Kottakkal, Tirur and Ernakulam: how booking works, using your own car, availability, pricing and weekly/monthly car rental enquiries.{% endblock %}
 {% block og_title %}Driver Service FAQs | Call Driver Agency{% endblock %}
 {% block body_class %}site-public{% endblock %}
 {% block extra_head %}<script type="application/ld+json">{{ faq_schema_json|safe }}</script>{% endblock %}
 {% block content %}
 <section class="page-hero" style="background-image: url('{% static 'images/contact-band.jpg' %}');">
     <div class="container">
-        <nav aria-label="Breadcrumb">
-            <ol class="breadcrumb mb-3">
-                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li>
-                <li class="breadcrumb-item active" aria-current="page">FAQ</li>
-            </ol>
-        </nav>
-        <p class="eyebrow">Before you book</p>
-        <h1>Driver service FAQs</h1>
-        <p class="lead mb-0">Common questions about requesting a driver for your own car in Kottakkal, Kozhikode and nearby areas.</p>
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="{% url 'core:home' %}">Home</a></li><li class="breadcrumb-item active" aria-current="page">FAQ</li></ol></nav>
+        <p class="eyebrow">Before You Book</p>
+        <h1>Driver Service FAQs</h1>
+        <p class="lead mb-0">Common questions about hiring a professional driver for your own car in Kozhikode, Kottakkal, Tirur and Ernakulam.</p>
     </div>
 </section>
 
 <section class="section-space">
     <div class="container">
-        <div class="section-heading">
-            <p class="eyebrow">Answers</p>
-            <h2>What customers usually ask</h2>
-            <p>If your question is not covered here, contact our team with your trip details.</p>
-        </div>
+        <div class="section-heading"><p class="eyebrow">Answers</p><h2>What Customers Usually Ask</h2><p>If your question is not covered here, contact our team with your trip details.</p></div>
         <div class="faq-list">
             {% for item in faq_items %}
-                <details class="faq-item">
-                    <summary>{{ item.question }}</summary>
-                    <p>{{ item.answer }}</p>
-                </details>
+                <details class="faq-item"><summary>{{ item.question }}</summary><p>{{ item.answer }}</p></details>
             {% endfor %}
-        </div>
-        <div class="text-center mt-4">
-            <a href="{% url 'core:contact' %}" class="btn btn-outline-primary">Ask a different question</a>
         </div>
     </div>
 </section>
@@ -44,19 +29,10 @@
 <section class="section-space bg-soft">
     <div class="container">
         <div class="row g-4">
-            <div class="col-md-4"><div class="area-card"><h3>Kottakkal to Kozhikode</h3><p>Planning this route? See the dedicated driver service page.</p><a href="{% url 'core:kottakkal_to_kozhikode' %}">View route details</a></div></div>
-            <div class="col-md-4"><div class="area-card"><h3>Service areas</h3><p>Check the towns we take enquiries from across Kerala.</p><a href="{% url 'core:service_areas' %}">View service areas</a></div></div>
-            <div class="col-md-4"><div class="area-card"><h3>Request a driver</h3><p>Ready to travel? Send your pickup, destination and time.</p><a href="{% url 'bookings:create' %}">Start a request</a></div></div>
+            <div class="col-md-4"><div class="area-card h-100"><h3>Service Areas</h3><p>Check the locations we currently focus on across Kerala.</p><a href="{% url 'core:service_areas' %}">View service areas</a></div></div>
+            <div class="col-md-4"><div class="area-card h-100"><h3>Car Rental</h3><p>Need a vehicle for a week or month? Send a car rental enquiry.</p><a href="{% url 'core:car_rental' %}">Car rental enquiry</a></div></div>
+            <div class="col-md-4"><div class="area-card h-100"><h3>Contact</h3><p>Ready to travel? Call, WhatsApp or send us your trip details.</p><a href="{% url 'core:contact' %}">Contact us</a></div></div>
         </div>
-    </div>
-</section>
-
-<section class="closing-cta">
-    <div class="container text-center">
-        <p class="eyebrow">Still deciding?</p>
-        <h2>Talk to our team.</h2>
-        <p>We can help you choose the right service for your trip.</p>
-        <a class="btn btn-light btn-lg" href="{% url 'core:contact' %}">Contact us</a>
     </div>
 </section>
 {% endblock %}

@@ -19,5 +19,7 @@ urlpatterns = [
         views.kottakkal_to_kozhikode,
         name='kottakkal_to_kozhikode',
     ),
+    path('car-rental/', views.car_rental, name='car_rental'),
+    path('terms-and-conditions/', views.terms, name='terms'),
     path('faq/', views.faq, name='faq'),
 ]
