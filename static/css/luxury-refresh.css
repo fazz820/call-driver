@@ -1,0 +1,38 @@
+/* Call Driver Luxury Refresh: additive, mobile-first overrides */
+:root {
+  --lux-bg: #080b12;
+  --lux-surface: #121722;
+  --lux-gold: #d9b76b;
+  --lux-gold-bright: #f4dd9a;
+  --lux-border: rgba(217,183,107,.22);
+}
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; }
+.navbar { backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--lux-border); }
+.navbar .nav-link { transition: color .2s ease, opacity .2s ease; }
+.btn, .card, .nav-cta { transition: transform .24s ease, box-shadow .24s ease, background-color .24s ease, border-color .24s ease; }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--lux-gold-bright); outline-offset: 3px; }
+.btn-primary, .nav-cta { background: linear-gradient(120deg,#edce85,#c59a41); border-color: #d8b162; color: #15130e; font-weight: 700; }
+.btn-primary:hover, .nav-cta:hover { background: linear-gradient(120deg,#f8e5ad,#dcba68); border-color: #ebd59b; color:#15130e; transform: translateY(-2px); box-shadow:0 12px 26px rgba(217,183,107,.22); }
+.card { border-radius: 18px; }
+@media (hover:hover) and (pointer:fine) { .service-card:hover, .stat-card:hover { transform: translateY(-4px); } }
+#page-loader { display:none !important; }
+#admin-wrapper { min-height:100vh; background:var(--lux-bg); }
+#admin-wrapper .admin-sidebar { background:linear-gradient(180deg,#131821,#0d111a) !important; border-right:1px solid var(--lux-border); z-index:1040; }
+#admin-wrapper .admin-content { min-width:0; background:linear-gradient(145deg,#0c1019,#111727); }
+#admin-wrapper .admin-sidebar .nav-link.active { background:linear-gradient(120deg,#edce85,#bc913b) !important; color:#16130e !important; box-shadow:0 6px 25px rgba(217,183,107,.15); }
+#admin-wrapper .admin-content .card { border:1px solid var(--lux-border); background:#171f2d; color:#fff; overflow:hidden; box-shadow:0 10px 32px rgba(0,0,0,.14); }
+#admin-wrapper .admin-content .card-header.bg-dark { background:#202b3a !important; border-bottom:1px solid var(--lux-border); }
+#admin-wrapper .admin-content .list-group-item { background:#171f2d; color:#e9ebf0; border-color:rgba(255,255,255,.1); }
+#admin-wrapper .admin-content .text-muted { color:#c0c8d3 !important; }
+#admin-wrapper .admin-content canvas { max-width:100%; }
+.admin-menu-toggle { display:none; }
+@media(max-width:991.98px) {
+  #admin-wrapper { display:block !important; }
+  .admin-menu-toggle { display:inline-flex; align-items:center; gap:.5rem; margin:1rem 1rem 0; border-radius:12px; position:relative; z-index:3; }
+  #admin-wrapper .admin-sidebar { width:auto; height:auto; min-height:0; position:relative; display:none; margin:1rem; border:1px solid var(--lux-border); border-radius:16px; }
+  #admin-wrapper .admin-sidebar.is-open { display:block; }
+  #admin-wrapper .admin-content { padding:1rem !important; min-height:calc(100vh - 60px); }
+}
+@media (max-width:575.98px) { #admin-wrapper .admin-content h4 { font-size:1.2rem; } #admin-wrapper .admin-content .card h2 { font-size:1.5rem; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*:before,*:after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
