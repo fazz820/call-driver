@@ -55,7 +55,7 @@
                 </ul>
                 <ul class="navbar-nav align-items-lg-center gap-lg-1">
                     {% if user.is_authenticated %}
-                        {% if user.user_type == 'driver' %}<li class="nav-item"><a class="nav-link" href="{% url 'drivers:dashboard' %}">Dashboard</a></li>{% elif user.user_type == 'admin' %}<li class="nav-item"><a class="nav-link" href="{% url 'dashboard:admin_dashboard' %}">Admin</a></li>{% endif %}
+                        {% if user.user_type == 'driver' %}<li class="nav-item"><a class="nav-link" href="{% url 'drivers:dashboard' %}">Dashboard</a></li>{% elif user.user_type == 'admin' or user.is_superuser or user.is_staff %}<li class="nav-item"><a class="nav-link" href="{% url 'dashboard:admin_dashboard' %}">Admin</a></li>{% endif %}
                         <li class="nav-item"><a class="nav-link" href="{% url 'bookings:list' %}">{% if user.user_type == 'driver' %}My Trips{% else %}My Bookings{% endif %}</a></li>
                         {% if user.user_type == 'customer' %}<li class="nav-item"><a class="btn btn-primary nav-cta" href="{% url 'bookings:create' %}">Request a driver</a></li>{% endif %}
                         <li class="nav-item dropdown">
