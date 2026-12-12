@@ -7,7 +7,15 @@
 {% block body_class %}site-public{% endblock %}
 {% block extra_head %}
     <meta name="business-profile-verification" content="rzCgj1RBkbNdxwnU4XhNEWRAOq2ayqsOuQxL3tBB3vM">
-    <link rel="preload" as="image" href="{% static 'images/hero-luxury-car.jpg' %}" fetchpriority="high">
+    <link rel="preload" as="image" href="{% static 'images/hero-chauffeur.svg' %}" fetchpriority="high">
+    <style>
+    .chauffeur-hero-frame { position:relative; isolation:isolate; border:1px solid rgba(217,183,107,.55); border-radius:24px; overflow:hidden; background:#0c1017; box-shadow:0 28px 70px rgba(0,0,0,.32); animation:chauffeur-arrive .7s ease-out both; }
+    .chauffeur-hero-frame img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; transition:transform .6s cubic-bezier(.2,.75,.25,1); }
+    .chauffeur-hero-frame .hero-image-note { color:#f5dfaa; background:rgba(12,16,23,.94); border:1px solid rgba(217,183,107,.35); }
+    @media(hover:hover) and (pointer:fine){.chauffeur-hero-frame:hover img{transform:scale(1.035);}}
+    @keyframes chauffeur-arrive{from{opacity:0;transform:perspective(1000px) rotateY(-5deg) translateY(12px)}to{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){.chauffeur-hero-frame{animation:none}.chauffeur-hero-frame img{transition:none;transform:none!important}}
+    </style>
 {% endblock %}
 {% block content %}
 <section class="home-hero premium-hero">
@@ -27,9 +35,9 @@
                 </div>
             </div>
             <div class="col-lg-6">
-                <div class="hero-image-frame">
-                    <img src="{% static 'images/hero-luxury-car.jpg' %}" alt="Professional driver service in Kozhikode Kerala for your own car" width="1600" height="1067" fetchpriority="high" decoding="async">
-                    <div class="hero-image-note"><i class="bi bi-shield-check me-2" aria-hidden="true"></i>Trusted, professional drivers for your vehicle</div>
+                <div class="hero-image-frame chauffeur-hero-frame">
+                    <img src="{% static 'images/hero-chauffeur.svg' %}" alt="Illustration of a professional chauffeur opening a car door" width="960" height="720" fetchpriority="high" decoding="async">
+                    <div class="hero-image-note"><i class="bi bi-shield-check me-2" aria-hidden="true"></i>Your car. Your comfort. Our driver.</div>
                 </div>
             </div>
         </div>
