@@ -44,6 +44,7 @@ class BookingCreateView(LoginRequiredMixin, CustomerRequiredMixin, CreateView):
                 'price': service_price(item),
             })
         context['service_quote_data'] = quote_data
+        context['services_unavailable'] = not quote_data
         return context
 
     def get_form_kwargs(self):
