@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+<title id="title">Your car. Your chauffeur.</title><desc id="desc">Stylized professional chauffeur opening the rear door of a dark sedan under warm golden lighting.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10151c"/><stop offset="1" stop-color="#080a0e"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#b78c42" stop-opacity=".48"/><stop offset="1" stop-color="#b78c42" stop-opacity="0"/></radialGradient>
+<linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#777a7e"/><stop offset=".22" stop-color="#303640"/><stop offset=".55" stop-color="#141a23"/><stop offset="1" stop-color="#080b10"/></linearGradient>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#555f6a"/><stop offset="1" stop-color="#111822"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#a67b35"/><stop offset=".5" stop-color="#f4d99b"/><stop offset="1" stop-color="#9c7230"/></linearGradient>
+<linearGradient id="suit" x2="1" y2="1"><stop stop-color="#454b55"/><stop offset=".45" stop-color="#1d232c"/><stop offset="1" stop-color="#0b0e14"/></linearGradient>
+<linearGradient id="skin" x2="1" y2="1"><stop stop-color="#d8a37b"/><stop offset="1" stop-color="#85543c"/></linearGradient>
+</defs>
+<rect width="960" height="720" fill="url(#bg)"/><ellipse cx="550" cy="300" rx="470" ry="390" fill="url(#halo)"/>
+<g stroke="#b99452" opacity=".18" fill="none"><path d="M55 520V76H905V520"/><path d="M80 520V100H880V520"/><path d="M110 520V126H850V520"/><path d="M0 550H960M0 590H960M0 640H960"/><path d="M480 520 130 720M480 520 830 720"/></g>
+<ellipse cx="480" cy="565" rx="425" ry="52" fill="#030507" opacity=".75"/>
+<!-- Sedan, side profile -->
+<path d="M49 449Q65 405 129 393L236 369 312 295Q342 265 405 265H560Q620 266 666 310L732 371 831 390Q892 400 910 448L918 510Q911 537 876 540H76Q45 537 42 507Z" fill="url(#car)" stroke="#77716a" stroke-width="2"/>
+<path d="M263 369 330 305Q351 284 405 284H548Q599 284 637 322L688 369Z" fill="url(#glass)" stroke="url(#gold)" stroke-width="2"/>
+<path d="M468 285V370M582 291 612 370" stroke="#0b1017" stroke-width="9"/>
+<path d="M70 425Q350 385 722 395L876 418M80 481H880" fill="none" stroke="#b7a27d" stroke-opacity=".55" stroke-width="2"/>
+<path d="M79 435 145 420 158 432 89 449Z" fill="#f6dfa7"/><path d="M842 420 898 434 900 448 850 439Z" fill="#b94e40"/>
+<g fill="#0a0d12" stroke="#313742" stroke-width="6"><circle cx="192" cy="523" r="65"/><circle cx="765" cy="523" r="65"/></g>
+<g fill="#59616a" stroke="#a6a7a6" stroke-width="2"><circle cx="192" cy="523" r="40"/><circle cx="765" cy="523" r="40"/></g>
+<g stroke="#171c24" stroke-width="7"><path d="M192 485V561M154 523H230M165 496 219 550M165 550 219 496"/><path d="M765 485V561M727 523H803M738 496 792 550M738 550 792 496"/></g>
+<path d="M480 374H624L656 512H480Z" fill="#080b10" stroke="#88734e" stroke-width="2"/><path d="M493 391 568 391 594 478H493Z" fill="#4d4133"/>
+<!-- Open rear door -->
+<path d="M625 373 733 403 724 539 628 511Z" fill="url(#car)" stroke="url(#gold)" stroke-width="2"/><path d="M625 373 604 294 699 325 733 403Z" fill="url(#glass)" stroke="#a78a58" stroke-width="3"/><path d="M680 426 708 434" stroke="#d5c39c" stroke-width="5" stroke-linecap="round"/>
+<!-- Chauffeur, central foreground -->
+<ellipse cx="531" cy="603" rx="100" ry="18" fill="#030507" opacity=".7"/>
+<path d="M472 429 535 429 552 598 519 601 500 487 484 601 449 601Z" fill="url(#suit)" stroke="#343943" stroke-width="2"/>
+<path d="M449 591 485 591 489 610 432 610Q426 603 449 591M519 591 552 591 574 605Q575 612 518 611Z" fill="#080a0d"/>
+<path d="M480 223 520 223 525 261 476 261Z" fill="url(#skin)"/>
+<path d="M449 259Q475 244 500 248 532 244 554 263L573 354 552 452 449 452 434 354Z" fill="url(#suit)" stroke="#51535a" stroke-width="2"/>
+<path d="M479 250 500 270 520 250 516 344 500 374 482 344Z" fill="#e7e2d9"/><path d="M495 269H505L509 329 500 345 491 329Z" fill="#9e793b"/>
+<path d="M476 252 455 279 480 301 469 318 500 374M524 252 545 279 520 301 531 318 500 374" fill="none" stroke="#74747a" stroke-width="2"/>
+<path d="M548 271Q564 266 574 287L603 346 647 366 637 389 584 373 550 327Z" fill="url(#suit)" stroke="#555861" stroke-width="2"/>
+<path d="M638 366 651 369 667 379Q671 387 658 392L636 384Z" fill="url(#skin)"/>
+<path d="M449 270Q434 267 425 291L408 380 426 424 447 416 435 377 462 310Z" fill="url(#suit)" stroke="#555861" stroke-width="2"/>
+<path d="M426 418 445 412 449 431Q446 445 436 441Z" fill="url(#skin)"/>
+<path d="M462 176Q466 144 501 143 539 145 542 181L536 214Q527 239 501 241 475 239 465 214Z" fill="url(#skin)"/>
+<path d="M462 187Q446 150 477 137 508 122 535 142 548 154 541 187L529 168Q497 178 474 162L470 191Z" fill="#17171a"/>
+<path d="M477 192 488 191M514 191 525 192M493 220Q502 224 511 219" stroke="#573b30" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M498 194 494 210 502 211" stroke="#925f45" stroke-width="2" fill="none"/>
+<circle cx="500" cy="388" r="3" fill="#d7b76e"/><circle cx="500" cy="414" r="3" fill="#d7b76e"/><path d="M527 290H543" stroke="#e9ce8a" stroke-width="3"/>
+<path d="M448 449H551" stroke="#090b10" stroke-width="2"/>
+<g fill="none" stroke="url(#gold)" stroke-width="2"><path d="M32 85V32H85M875 32H928V85M32 635V688H85M875 688H928V635"/></g>
+</svg>
