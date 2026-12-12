@@ -24,7 +24,7 @@ def as_money(value):
 
 
 def service_price(service):
-    slug = getattr(service, 'slug', None)
+    slug = service.get('slug') if isinstance(service, dict) else getattr(service, 'slug', None)
     return as_money(FIXED_SERVICE_PRICE_OVERRIDES.get(slug, REGULAR_SERVICE_PRICE))
 
 
