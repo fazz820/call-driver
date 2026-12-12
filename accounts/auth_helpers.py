@@ -5,7 +5,7 @@ from django.shortcuts import redirect
 def has_role(user, *roles):
     if not user.is_authenticated:
         return False
-    return user.user_type in roles
+    return user.user_type in roles or ('admin' in roles and (user.is_superuser or user.is_staff))
 
 
 def is_customer(user):
